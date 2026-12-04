@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Update - 04 Dec 2026</title>
+<meta name="description" content="Daily AI, developer tooling and Wix platform updates for the Bluehance 360 engineering team.">
+<!-- The page is served from a public repo so GitHub Pages can host it without a
+     paid plan. The content is public tech news, but it carries the company name,
+     so keep it out of search results: the link is meant for the team, not the web. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper:      #f7f8fa;
+  --surface:    #ffffff;
+  --surface-2:  #eef1f5;
+  --ink:        #10161d;
+  --ink-soft:   #47535f;
+  --muted:      #6b7785;
+  --rule:       #dde3ea;
+  --accent:     #1f5c9e;
+  --accent-lit: #6fa8dc;
+  --flag:       #b4531f;
+  --wix:        #1f5c9e;
+  --ai:         #4a6f8a;
+  --dev:        #5a7d5a;
+  --shadow:     0 1px 2px rgba(16,22,29,.06), 0 8px 24px -16px rgba(16,22,29,.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0d1218;
+    --surface:    #141b23;
+    --surface-2:  #1c242e;
+    --ink:        #e8edf3;
+    --ink-soft:   #b3bfcb;
+    --muted:      #8593a1;
+    --rule:       #26313d;
+    --accent:     #7fb2e5;
+    --accent-lit: #a8cdf0;
+    --flag:       #e08a52;
+    --wix:        #7fb2e5;
+    --ai:         #93b4cc;
+    --dev:        #93b893;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0d1218;
+  --surface:    #141b23;
+  --surface-2:  #1c242e;
+  --ink:        #e8edf3;
+  --ink-soft:   #b3bfcb;
+  --muted:      #8593a1;
+  --rule:       #26313d;
+  --accent:     #7fb2e5;
+  --accent-lit: #a8cdf0;
+  --flag:       #e08a52;
+  --wix:        #7fb2e5;
+  --ai:         #93b4cc;
+  --dev:        #93b893;
+  --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --- masthead --- */
+.masthead { display: flex; flex-direction: column; gap: 10px; }
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.archive-link {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+.archive-link:hover { color: var(--ink); }
+
+h1 {
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.dateline {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* --- controls --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0d1218; }
+
+.chip .n {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  opacity: .7;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  margin-left: auto;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+.search::placeholder { color: var(--muted); }
+.search:focus-visible, .chip:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- table --- */
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+thead th {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--rule);
+  transition: background .12s ease;
+}
+tbody tr:hover { background: var(--surface); }
+
+tbody td { padding: 16px 14px; vertical-align: top; }
+
+/* Section identity lives in a left stripe rather than another badge column. */
+td.topic { border-left: 3px solid transparent; }
+tr[data-section="wix"] td.topic { border-left-color: var(--wix); }
+tr[data-section="ai"]  td.topic { border-left-color: var(--ai); }
+tr[data-section="dev"] td.topic { border-left-color: var(--dev); }
+
+.title {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+}
+.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.summary {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.flag {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--flag);
+  border: 1px solid var(--flag);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 7px;
+  vertical-align: 2px;
+}
+
+td.meta { white-space: nowrap; }
+
+.source {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.section-tag {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+td.date {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: none;
+  padding: 40px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+}
+.empty.show { display: block; }
+
+footer {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .04em;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+/* Stack the table into cards on narrow screens rather than scrolling it. */
+@media (max-width: 640px) {
+  .wrap { padding: 28px 16px 56px; }
+  thead { display: none; }
+  tbody tr { display: block; padding: 4px 0 10px; }
+  tbody td { display: block; padding: 4px 14px; }
+  td.topic { padding-top: 12px; }
+  td.meta, td.date { padding-top: 0; }
+  td.date { padding-bottom: 12px; }
+  .section-tag { display: inline; margin-left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Bluehance 360 &middot; Engineering</div>
+    <h1>Daily Tech Update</h1>
+    <div class="dateline">Friday, 04 December 2026</div>
+    <a class="archive-link" href="https://jagruti1223.github.io/bluehance-tech-digest-page/archive/">Previous days</a>
+  </header>
+
+  <div class="controls">
+    <div class="chips">
+      <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">34</span></button><button class="chip" data-filter="wix" aria-pressed="false">Wix<span class="n">12</span></button><button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Models<span class="n">10</span></button><button class="chip" data-filter="dev" aria-pressed="false">Dev Tools<span class="n">12</span></button>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Search titles, sources, summaries"
+           autocomplete="off" aria-label="Search updates">
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Topic</th>
+          <th scope="col">Source</th>
+          <th scope="col">Published</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr data-section="wix" data-haystack="deprecated method: business email google subscription v1 api resolve business email action (version 1.0.16) the resolve business email action method in the google subscription v1 api will be deprecated on december 7, 2026. wix developer changelog">
+        <td class="topic">
+          <span class="flag">Deprecated</span><a class="title" href="https://dev.wix.com/docs/api-reference/account-level/premium/business-email/google-subscription-v1/resolve-business-email-action" target="_blank" rel="noopener noreferrer">Deprecated method: Business Email Google Subscription V1 API Resolve Business Email Action (Version 1.0.16)</a>
+          <p class="summary">The Resolve Business Email Action method in the Google Subscription V1 API will be deprecated on December 7, 2026.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">25 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="fully released: data items v2 api methods the async patch data items by filter , async remove data items by filter , and get async job status methods in the data items v2 api are no longer in developer preview. this means they aren&#x27;t subject to breaking changes and can be used in... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items" target="_blank" rel="noopener noreferrer">Fully released: Data Items V2 API methods</a>
+          <p class="summary">The Async Patch Data Items By Filter , Async Remove Data Items By Filter , and Get Async Job Status methods in the Data Items V2 API are no longer in Developer Preview. This means they aren&#x27;t subject to breaking changes and can be used in...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">25 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new events: cart v2 api (version 1.0.2712) the cart v2 api now includes two new events. listen to cart created to know when a cart is created, and to cart completed to know when an order from a cart is paid for or the cart is marked as completed. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/purchase-flow/cart-v2/cart-created" target="_blank" rel="noopener noreferrer">New events: Cart V2 API (Version 1.0.2712)</a>
+          <p class="summary">The Cart V2 API now includes two new events. Listen to Cart Created to know when a cart is created, and to Cart Completed to know when an order from a cart is paid for or the cart is marked as completed.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">01 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: dashboard sidebar category development in studio two sites you can now develop dashboard sidebar categories directly in a studio two site&#x27;s code. a dashboard sidebar category groups the site&#x27;s dashboard pages under a single entry in the dashboard sidebar. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/studio-two/code-your-site/build-a-custom-dashboard/dashboard-sidebar-categories/about-dashboard-sidebar-categories" target="_blank" rel="noopener noreferrer">New feature: Dashboard sidebar category development in Studio Two sites</a>
+          <p class="summary">You can now develop dashboard sidebar categories directly in a Studio Two site&#x27;s code. A dashboard sidebar category groups the site&#x27;s dashboard pages under a single entry in the dashboard sidebar.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">30 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: limit wix rentals hourly services to business working hours (version 1.0.1848) you can now limit an hourly wix rentals service to the business working hours, so customers can book only while the business is open. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/rentals/about-wix-rentals-availability#business-working-hours" target="_blank" rel="noopener noreferrer">New feature: Limit Wix Rentals hourly services to business working hours (Version 1.0.1848)</a>
+          <p class="summary">You can now limit an hourly Wix Rentals service to the business working hours, so customers can book only while the business is open.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: overnight stays, pricing tiers, and additional fees in wix rentals (version 1.0.1811) you can now set up wix rentals services with fixed check-in and check-out times for overnight stays, pricing tiers that vary the rate by rental length or dates, and additional fees such as a cleaning fee. these settings are configured on... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/rentals/wix-rentals-and-the-bookings-apis" target="_blank" rel="noopener noreferrer">New feature: Overnight stays, pricing tiers, and additional fees in Wix Rentals (Version 1.0.1811)</a>
+          <p class="summary">You can now set up Wix Rentals services with fixed check-in and check-out times for overnight stays, pricing tiers that vary the rate by rental length or dates, and additional fees such as a cleaning fee. These settings are configured on...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: test orders in ecommerce (version 1.0.2695) wix ecommerce now supports test orders, which go through the regular order lifecycle with a test payment, so no money moves. use the new testmode property in the checkout settings api to set who places test orders, and the new demo... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/test-orders" target="_blank" rel="noopener noreferrer">New feature: Test orders in eCommerce (Version 1.0.2695)</a>
+          <p class="summary">Wix eCommerce now supports test orders, which go through the regular order lifecycle with a test payment, so no money moves. Use the new testMode property in the Checkout Settings API to set who places test orders, and the new demo...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: wix ai editing for wix-managed headless sites you can now edit some wix-managed headless site in a chat with wix ai. describe a change, preview it as wix ai works, and then publish it. wix ai can also manage the site&#x27;s business, such as products and bookings, in the same chat. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/go-headless/wix-managed-headless/other-frameworks/your-own-frontend/wix-ai-chat/about-editing-a-site-with-wix-ai" target="_blank" rel="noopener noreferrer">New feature: Wix AI editing for Wix-managed headless sites</a>
+          <p class="summary">You can now edit some Wix-managed headless site in a chat with Wix AI. Describe a change, preview it as Wix AI works, and then publish it. Wix AI can also manage the site&#x27;s business, such as products and bookings, in the same chat.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">01 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: restaurants delivery order api (version 1.0.558) the restaurants delivery order api lets you send wix restaurants delivery orders to a 3rd-party delivery provider. use it to check which providers a restaurant can use and to schedule a courier pickup and drop-off for an order. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/delivery-orders/introduction" target="_blank" rel="noopener noreferrer">New release: Restaurants Delivery Order API (Version 1.0.558)</a>
+          <p class="summary">The Restaurants Delivery Order API lets you send Wix Restaurants delivery orders to a 3rd-party delivery provider. Use it to check which providers a restaurant can use and to schedule a courier pickup and drop-off for an order.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">26 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: restaurants recommendation settings and recommendations apis (version 1.0.556) the restaurants recommendations apis let you suggest additional menu items to customers while they order online: recommendation settings : turn recommendations on or off for each operation, and choose the strategy that selects the... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/recommendations/introduction" target="_blank" rel="noopener noreferrer">New release: Restaurants Recommendation Settings and Recommendations APIs (Version 1.0.556)</a>
+          <p class="summary">The Restaurants Recommendations APIs let you suggest additional menu items to customers while they order online: Recommendation Settings : Turn recommendations on or off for each operation, and choose the strategy that selects the...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">25 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: ricos polls api (version 1.0.115) the ricos polls api lets you manage the polls embedded in ricos rich content and the votes cast on them. use it to create and manage polls, cast and remove votes, and list the voters for a poll option. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/assets/rich-content/polls-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Ricos Polls API (Version 1.0.115)</a>
+          <p class="summary">The Ricos Polls API lets you manage the polls embedded in Ricos rich content and the votes cast on them. Use it to create and manage polls, cast and remove votes, and list the voters for a poll option.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">27 Nov</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new releases: bookings arrival and area apis (version 1.0.33) the new bookings arrivals apis let you control and record client entry into the areas of a business, such as a pool or a studio: arrival : check whether a client can enter an area and record each entry as granted or denied. area : manage... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/bookings/arrivals/arrival/introduction" target="_blank" rel="noopener noreferrer">New releases: Bookings Arrival and Area APIs (Version 1.0.33)</a>
+          <p class="summary">The new Bookings Arrivals APIs let you control and record client entry into the areas of a business, such as a pool or a studio: Arrival : Check whether a client can enter an area and record each entry as granted or denied. Area : Manage...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">30 Nov</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing mid-conversation instructions in the gemini api the gemini api has a preview that lets you change system instructions and tool definitions partway through a conversation instead of restarting it. google ai">
+        <td class="topic">
+          <a class="title" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener noreferrer">Introducing mid-conversation instructions in the Gemini API</a>
+          <p class="summary">The Gemini API has a preview that lets you change system instructions and tool definitions partway through a conversation instead of restarting it.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Google AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">03 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing gemini 4 live and gemini 4 live translate google released gemini 4 live and gemini 4 live translate, giving developers new models for real-time voice and translation features. google developers">
+        <td class="topic">
+          <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener noreferrer">Introducing Gemini 4 Live and Gemini 4 Live Translate</a>
+          <p class="summary">Google released Gemini 4 Live and Gemini 4 Live Translate, giving developers new models for real-time voice and translation features.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Google Developers</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="welcome qwen 4: cutting-edge intelligence on-device qwen 4 is out with a focus on running capable models on-device, so local and edge deployments get a new open option. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">Welcome Qwen 4: Cutting-edge intelligence on-device</a>
+          <p class="summary">Qwen 4 is out with a focus on running capable models on-device, so local and edge deployments get a new open option.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="google has a new game-making tool for ‘co-creation’ with ai google launched pillowfort, an experimental tool built on the gemini 4 model family for building, iterating on and publishing 2d and 3d games. the verge ai">
+        <td class="topic">
+          <a class="title" href="https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming" target="_blank" rel="noopener noreferrer">Google has a new game-making tool for ‘co-creation’ with AI</a>
+          <p class="summary">Google launched Pillowfort, an experimental tool built on the Gemini 4 model family for building, iterating on and publishing 2D and 3D games.</p>
+        </td>
+        <td class="meta">
+          <span class="source">The Verge AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">03 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="molmo 3: bringing 3d understanding and grounding to an open vision-language model molmo 3 adds 3d understanding and grounding to an open vision-language model, which helps with image-aware features that you can self-host. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener noreferrer">Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</a>
+          <p class="summary">Molmo 3 adds 3D understanding and grounding to an open vision-language model, which helps with image-aware features that you can self-host.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">03 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="evaluating ai agent responses with genkit and llm-as-a-judge a genkit walkthrough shows how to score agent output with deterministic checks and an llm-as-a-judge evaluator, since a clean trace does not prove the answer is good. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.telerik.com/blogs/evaluating-ai-agent-responses-genkit-llm-judge" target="_blank" rel="noopener noreferrer">Evaluating AI Agent Responses with Genkit and LLM-as-a-Judge</a>
+          <p class="summary">A Genkit walkthrough shows how to score agent output with deterministic checks and an LLM-as-a-judge evaluator, since a clean trace does not prove the answer is good.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="navigating eu ai act requirements for llm fine-tuning on amazon sagemaker ai an open source toolkit tracks training flops during llm fine-tuning on sagemaker so you can tell whether eu ai act obligations apply and generate audit documentation. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer">Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI</a>
+          <p class="summary">An open source toolkit tracks training FLOPs during LLM fine-tuning on SageMaker so you can tell whether EU AI Act obligations apply and generate audit documentation.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">01 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="visionpsy2: pushing the sub-1b frontier for on-device vlms visionpsy2 pushes small vision-language models under one billion parameters, making on-device image understanding more practical. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener noreferrer">VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</a>
+          <p class="summary">VisionPsy2 pushes small vision-language models under one billion parameters, making on-device image understanding more practical.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">03 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="bringing dots to more people in chatgpt openai&#x27;s proactive assistant called dots is now available to chatgpt plus subscribers worldwide. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank" rel="noopener noreferrer">Bringing dots to more people in ChatGPT</a>
+          <p class="summary">OpenAI&#x27;s proactive assistant called dots is now available to ChatGPT Plus subscribers worldwide.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="eva-bench goes multilingual: what english scores don&#x27;t tell you a multilingual extension of eva-bench shows that english benchmark scores can hide weaker performance in other languages, which matters when picking models for non-english client sites. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" target="_blank" rel="noopener noreferrer">EVA-Bench Goes Multilingual: What English Scores Don&#x27;t Tell You</a>
+          <p class="summary">A multilingual extension of EVA-Bench shows that English benchmark scores can hide weaker performance in other languages, which matters when picking models for non-English client sites.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="github copilot server-to-server authentication is now generally available copilot server-to-server authentication is generally available, so services built on the copilot sdk can use short-lived github app installation tokens with usage billed to the organization instead of a signed-in user. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available" target="_blank" rel="noopener noreferrer">GitHub Copilot server-to-server authentication is now generally available</a>
+          <p class="summary">Copilot server-to-server authentication is generally available, so services built on the Copilot SDK can use short-lived GitHub App installation tokens with usage billed to the organization instead of a signed-in user.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="pull request overview updates for comments and reviews github&#x27;s redesigned pull request overview page lets you update an out-of-date branch from the header and remove a pull request from the merge queue via the queued badge. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview" target="_blank" rel="noopener noreferrer">Pull request Overview updates for comments and reviews</a>
+          <p class="summary">GitHub&#x27;s redesigned pull request Overview page lets you update an out-of-date branch from the header and remove a pull request from the merge queue via the Queued badge.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="more agents, fewer blind spots: inside github copilot code review copilot code review now combines several independent ai reviewers to catch more bugs with less noise in pull request feedback. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">More agents, fewer blind spots: Inside GitHub Copilot code review</a>
+          <p class="summary">Copilot code review now combines several independent AI reviewers to catch more bugs with less noise in pull request feedback.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">30 Nov</td>
+      </tr>
+      <tr data-section="dev" data-haystack="pg_kpart version 2.0 released pgkpart 2.0 adds postgresql 19 support and a setting to block partition creation during peak hours, and it rejects queries that would scan every partition. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.postgresql.org/about/news/pg_kpart-version-20-released-3461" target="_blank" rel="noopener noreferrer">pg_kpart version 2.0 released</a>
+          <p class="summary">pgkpart 2.0 adds PostgreSQL 19 support and a setting to block partition creation during peak hours, and it rejects queries that would scan every partition.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="sandboxing agents with dolt: taking a look at prat prat is an experimental harness that sandboxes ai coding agents in network-less docker containers on a git clone with a dolt branch, though it does not yet enforce database isolation. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://dolthub.com/blog/2026-12-03-prat" target="_blank" rel="noopener noreferrer">Sandboxing Agents With Dolt: Taking a Look at Prat</a>
+          <p class="summary">PRAT is an experimental harness that sandboxes AI coding agents in network-less Docker containers on a Git clone with a Dolt branch, though it does not yet enforce database isolation.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="nvidia and aws bring vera rubin to general availability on amazon ec2, advancing agentic and physical ai amazon ec2 p7 instances and ultraservers on nvidia vera rubin are generally available for model training and inference workloads. nvidia">
+        <td class="topic">
+          <a class="title" href="https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/" target="_blank" rel="noopener noreferrer">NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI</a>
+          <p class="summary">Amazon EC2 P7 instances and UltraServers on NVIDIA Vera Rubin are generally available for model training and inference workloads.</p>
+        </td>
+        <td class="meta">
+          <span class="source">NVIDIA</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">01 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="datasette-graphql 3.1a0 datasette-graphql 3.1a0 runs graphql queries as the signed-in actor, so the endpoint now works on instances and tables that require authentication. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/3/datasette-graphql/" target="_blank" rel="noopener noreferrer">datasette-graphql 3.1a0</a>
+          <p class="summary">datasette-graphql 3.1a0 runs GraphQL queries as the signed-in actor, so the endpoint now works on instances and tables that require authentication.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="large csv imports in datasette (datasette advent day 1) the first datasette advent post covers how to handle large csv imports in datasette. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/" target="_blank" rel="noopener noreferrer">Large CSV imports in Datasette (Datasette Advent Day 1)</a>
+          <p class="summary">The first Datasette Advent post covers how to handle large CSV imports in Datasette.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="at protocol: the spaces public beta is now live at protocol spaces is in public beta, adding non-public content to the protocol behind bluesky, which until now published everything publicly. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/1/at-protocol-spaces/" target="_blank" rel="noopener noreferrer">AT Protocol: The Spaces Public Beta is Now Live</a>
+          <p class="summary">AT Protocol Spaces is in public beta, adding non-public content to the protocol behind Bluesky, which until now published everything publicly.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">02 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="all your gucs in a row: shared_buffers, part 1 a postgresql tuning guide explains how sharedbuffers eviction works through a clock sweep and usage counts, and how the kernel page cache sits underneath it. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://postgr.es/p/9Fv" target="_blank" rel="noopener noreferrer">All Your GUCs in a Row: shared_buffers, Part 1</a>
+          <p class="summary">A PostgreSQL tuning guide explains how sharedbuffers eviction works through a clock sweep and usage counts, and how the kernel page cache sits underneath it.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="java isn&#x27;t a slow language: three versions of an io_uring read benchmarks show java matching c-based fio and seastar on nvme reads when iouring is driven through the ffm api, while ordinary filechannel reads are far slower. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://foojay.io/today/java-isnt-slow-three-versions-of-an-io-uring-read" target="_blank" rel="noopener noreferrer">Java Isn&#x27;t a Slow Language: Three Versions of an io_uring Read</a>
+          <p class="summary">Benchmarks show Java matching C-based fio and Seastar on NVMe reads when iouring is driven through the FFM API, while ordinary FileChannel reads are far slower.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">04 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="dew’s new web browser is an arc alternative with ai agents dew is a new mac-only browser positioned as an arc alternative with built-in ai agents, with linux and windows versions planned. techcrunch ai">
+        <td class="topic">
+          <a class="title" href="https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/" target="_blank" rel="noopener noreferrer">Dew’s new web browser is an Arc alternative with AI agents</a>
+          <p class="summary">Dew is a new Mac-only browser positioned as an Arc alternative with built-in AI agents, with Linux and Windows versions planned.</p>
+        </td>
+        <td class="meta">
+          <span class="source">TechCrunch AI</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">03 Dec</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="empty" id="empty">No updates match that filter.</div>
+  </div>
+
+  <footer>
+    <span>34 updates</span>
+    <span>Covering updates since 29 Nov, 11:06 IST</span>
+    <span>Every title links to its original source</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var rows   = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var chips  = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search = document.getElementById('search');
+  var empty  = document.getElementById('empty');
+  var active = 'all';
+
+  function apply() {
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okSection = active === 'all' || row.dataset.section === active;
+      var okText = !q || row.dataset.haystack.indexOf(q) !== -1;
+      var show = okSection && okText;
+      row.hidden = !show;
+      if (show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      active = chip.dataset.filter;
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      apply();
+    });
+  });
+
+  search.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
