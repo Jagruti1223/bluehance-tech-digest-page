@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Update - 22 Dec 2026</title>
+<meta name="description" content="Daily AI, developer tooling and Wix platform updates for the Bluehance 360 engineering team.">
+<!-- The page is served from a public repo so GitHub Pages can host it without a
+     paid plan. The content is public tech news, but it carries the company name,
+     so keep it out of search results: the link is meant for the team, not the web. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper:      #f7f8fa;
+  --surface:    #ffffff;
+  --surface-2:  #eef1f5;
+  --ink:        #10161d;
+  --ink-soft:   #47535f;
+  --muted:      #6b7785;
+  --rule:       #dde3ea;
+  --accent:     #1f5c9e;
+  --accent-lit: #6fa8dc;
+  --flag:       #b4531f;
+  --wix:        #1f5c9e;
+  --ai:         #4a6f8a;
+  --dev:        #5a7d5a;
+  --shadow:     0 1px 2px rgba(16,22,29,.06), 0 8px 24px -16px rgba(16,22,29,.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0d1218;
+    --surface:    #141b23;
+    --surface-2:  #1c242e;
+    --ink:        #e8edf3;
+    --ink-soft:   #b3bfcb;
+    --muted:      #8593a1;
+    --rule:       #26313d;
+    --accent:     #7fb2e5;
+    --accent-lit: #a8cdf0;
+    --flag:       #e08a52;
+    --wix:        #7fb2e5;
+    --ai:         #93b4cc;
+    --dev:        #93b893;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0d1218;
+  --surface:    #141b23;
+  --surface-2:  #1c242e;
+  --ink:        #e8edf3;
+  --ink-soft:   #b3bfcb;
+  --muted:      #8593a1;
+  --rule:       #26313d;
+  --accent:     #7fb2e5;
+  --accent-lit: #a8cdf0;
+  --flag:       #e08a52;
+  --wix:        #7fb2e5;
+  --ai:         #93b4cc;
+  --dev:        #93b893;
+  --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --- masthead --- */
+.masthead { display: flex; flex-direction: column; gap: 10px; }
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.archive-link {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+.archive-link:hover { color: var(--ink); }
+
+h1 {
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.dateline {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* --- controls --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0d1218; }
+
+.chip .n {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  opacity: .7;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  margin-left: auto;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+.search::placeholder { color: var(--muted); }
+.search:focus-visible, .chip:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- table --- */
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+thead th {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--rule);
+  transition: background .12s ease;
+}
+tbody tr:hover { background: var(--surface); }
+
+tbody td { padding: 16px 14px; vertical-align: top; }
+
+/* Section identity lives in a left stripe rather than another badge column. */
+td.topic { border-left: 3px solid transparent; }
+tr[data-section="wix"] td.topic { border-left-color: var(--wix); }
+tr[data-section="ai"]  td.topic { border-left-color: var(--ai); }
+tr[data-section="dev"] td.topic { border-left-color: var(--dev); }
+
+.title {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+}
+.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.summary {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.flag {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--flag);
+  border: 1px solid var(--flag);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 7px;
+  vertical-align: 2px;
+}
+
+td.meta { white-space: nowrap; }
+
+.source {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.section-tag {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+td.date {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: none;
+  padding: 40px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+}
+.empty.show { display: block; }
+
+footer {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .04em;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+/* Stack the table into cards on narrow screens rather than scrolling it. */
+@media (max-width: 640px) {
+  .wrap { padding: 28px 16px 56px; }
+  thead { display: none; }
+  tbody tr { display: block; padding: 4px 0 10px; }
+  tbody td { display: block; padding: 4px 14px; }
+  td.topic { padding-top: 12px; }
+  td.meta, td.date { padding-top: 0; }
+  td.date { padding-bottom: 12px; }
+  .section-tag { display: inline; margin-left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Bluehance 360 &middot; Engineering</div>
+    <h1>Daily Tech Update</h1>
+    <div class="dateline">Tuesday, 22 December 2026</div>
+    <a class="archive-link" href="https://jagruti1223.github.io/bluehance-tech-digest-page/archive/">Previous days</a>
+  </header>
+
+  <div class="controls">
+    <div class="chips">
+      <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">43</span></button><button class="chip" data-filter="wix" aria-pressed="false">Wix<span class="n">22</span></button><button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Models<span class="n">9</span></button><button class="chip" data-filter="dev" aria-pressed="false">Dev Tools<span class="n">12</span></button>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Search titles, sources, summaries"
+           autocomplete="off" aria-label="Search updates">
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Topic</th>
+          <th scope="col">Source</th>
+          <th scope="col">Published</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr data-section="wix" data-haystack="deprecated method: connect wix payments account (version 1.0.352) the connect wix payments account method in the wix payments account api will be deprecated on january 31, 2027. wix developer changelog">
+        <td class="topic">
+          <span class="flag">Deprecated</span><a class="title" href="https://dev.wix.com/docs/api-reference/business-management/payments/wix-payments-provider/wix-payments-account/connect-wix-payments-account" target="_blank" rel="noopener noreferrer">Deprecated method: Connect Wix Payments Account (Version 1.0.352)</a>
+          <p class="summary">The Connect Wix Payments Account method in the Wix Payments Account API will be deprecated on January 31, 2027.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">11 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="fully released: ecommerce order payment requests api (version 1.0.2783) the order payment requests api is no longer in developer preview. this means it isn&#x27;t subject to breaking changes and can be used in production. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/order-payment-requests/introduction" target="_blank" rel="noopener noreferrer">Fully released: eCommerce Order Payment Requests API (Version 1.0.2783)</a>
+          <p class="summary">The Order Payment Requests API is no longer in Developer Preview. This means it isn&#x27;t subject to breaking changes and can be used in production.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: access token authentication for the wix site mcp ai agents can now call a wix site&#x27;s mcp server as a signed-in member by sending an access token in the authorization header. the visitortoken parameter of callwixsiteapi is now optional. if you omit it, the server starts an anonymous... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/overview/ai-the-wix-platform/about-the-wix-site-mcp" target="_blank" rel="noopener noreferrer">New feature: Access token authentication for the Wix Site MCP</a>
+          <p class="summary">AI agents can now call a Wix site&#x27;s MCP server as a signed-in member by sending an access token in the Authorization header. The visitorToken parameter of CallWixSiteAPI is now optional. If you omit it, the server starts an anonymous...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: deferral events in the wix emails email events api the email events api now reports a deferral email event when a recipient&#x27;s mail server temporarily refuses an email. use it to show a recipient&#x27;s delivery as pending while wix retries, until a delivery or bounce event arrives. deferral... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/marketing/emails/email-transmission-email-events/introduction" target="_blank" rel="noopener noreferrer">New feature: Deferral events in the Wix Emails Email Events API</a>
+          <p class="summary">The Email Events API now reports a DEFERRAL email event when a recipient&#x27;s mail server temporarily refuses an email. Use it to show a recipient&#x27;s delivery as pending while Wix retries, until a delivery or bounce event arrives. Deferral...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: install apps from another site with the wix cli for origami the wix origami install-app command now has a --from-catalog flag. use it to install the apps that another site uses and a site lacks, for example before you copy that site&#x27;s code into the site. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-install-app" target="_blank" rel="noopener noreferrer">New feature: Install apps from another site with the Wix CLI for Origami</a>
+          <p class="summary">The wix origami install-app command now has a --from-catalog flag. Use it to install the apps that another site uses and a site lacks, for example before you copy that site&#x27;s code into the site.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: post-installation urls for apps you can now add post-installation urls in your app&#x27;s settings. use them to redirect wix users to your own pages after they install your app from your website with an install link. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/build-apps/develop-your-app/app-workspace/app-dashboard/app-settings" target="_blank" rel="noopener noreferrer">New feature: Post-installation URLs for apps</a>
+          <p class="summary">You can now add post-installation URLs in your app&#x27;s settings. Use them to redirect Wix users to your own pages after they install your app from your website with an install link.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: seo tags for online programs pages in wix-managed headless projects wix-managed headless projects built with astro can now fetch and render seo tags on online programs program pages. online programs joins stores, bookings, events, and blog as a supported item page type. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/feature-guides/seo/add-seo-support-to-item-pages" target="_blank" rel="noopener noreferrer">New feature: SEO tags for Online Programs pages in Wix-managed headless projects</a>
+          <p class="summary">Wix-managed headless projects built with Astro can now fetch and render SEO tags on Online Programs program pages. Online Programs joins Stores, Bookings, Events, and Blog as a supported item page type.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">09 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: site branch commands in the wix cli for origami the wix cli for origami now has commands to manage a site&#x27;s branches. use wix origami branches to list them, wix origami delete-branch to delete one, and wix origami set-default-branch to change a site&#x27;s default branch. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/branch-commands/origami-branches" target="_blank" rel="noopener noreferrer">New feature: Site branch commands in the Wix CLI for Origami</a>
+          <p class="summary">The Wix CLI for Origami now has commands to manage a site&#x27;s branches. Use wix origami branches to list them, wix origami delete-branch to delete one, and wix origami set-default-branch to change a site&#x27;s default branch.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: site branch support in the wix cli for origami export and import the wix origami export-site and wix origami import-site commands now have a --branch flag. use it to work on a site branch without changing the site&#x27;s main branch, for example to safely migrate a wix harmony site to studio two. the --site... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-import-site" target="_blank" rel="noopener noreferrer">New feature: Site branch support in the Wix CLI for Origami export and import</a>
+          <p class="summary">The wix origami export-site and wix origami import-site commands now have a --branch flag. Use it to work on a site branch without changing the site&#x27;s main branch, for example to safely migrate a Wix Harmony site to Studio Two. The --site...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: wix cli release check for code changed outside the cli the wix release command now checks whether a site&#x27;s code was last changed outside the wix cli before it uploads anything, and stops before overwriting that change unless you confirm. use the new --force flag to skip the check. after it... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-headless/command-reference/project-commands/release" target="_blank" rel="noopener noreferrer">New feature: Wix CLI release check for code changed outside the CLI</a>
+          <p class="summary">The wix release command now checks whether a site&#x27;s code was last changed outside the Wix CLI before it uploads anything, and stops before overwriting that change unless you confirm. Use the new --force flag to skip the check. After it...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: cart v2 list available delivery methods api (version 1.0.2772) the cart v2 api now includes a list available delivery methods method. use it to retrieve the shipping and pickup methods available for a cart. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/purchase-flow/cart-v2/list-available-delivery-methods" target="_blank" rel="noopener noreferrer">New method: Cart V2 List Available Delivery Methods API (Version 1.0.2772)</a>
+          <p class="summary">The Cart V2 API now includes a List Available Delivery Methods method. Use it to retrieve the shipping and pickup methods available for a cart.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: create git code store project branch (version 1.0.12) the git code store projects api now includes a create git code store project branch method. use it to create a branch from an existing branch, at its head or at an earlier commit, so you can commit code to it later. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/git-codestore/create-git-code-store-project-branch" target="_blank" rel="noopener noreferrer">New method: Create Git Code Store Project Branch (Version 1.0.12)</a>
+          <p class="summary">The Git Code Store Projects API now includes a Create Git Code Store Project Branch method. Use it to create a branch from an existing branch, at its head or at an earlier commit, so you can commit code to it later.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">10 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: data items api the data items api now includes a count referenced data items method. use it to count the references in a multi-reference field for items in a collection. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/count-referenced-data-items" target="_blank" rel="noopener noreferrer">New method: Data Items API</a>
+          <p class="summary">The Data Items API now includes a Count Referenced Data Items method. Use it to count the references in a multi-reference field for items in a collection.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">18 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: react elements selectarrayitems() in the editor sdk (version 1.1185.0) the react elements api now includes a selectarrayitems() method. use it to open the editor&#x27;s manage items panel, so a wix user can add, remove, reorder, and edit the items in an array items list on the selected component. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/sdk/host-modules/editor/react-elements/pickers/select-array-items" target="_blank" rel="noopener noreferrer">New method: React Elements selectArrayItems() in the Editor SDK (Version 1.1185.0)</a>
+          <p class="summary">The React Elements API now includes a selectArrayItems() method. Use it to open the editor&#x27;s Manage Items panel, so a Wix user can add, remove, reorder, and edit the items in an array items list on the selected component.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: getadaptivevideourl() in the sdk media api (version 1.21.20) the sdk media api now includes a getadaptivevideourl() method. use it to convert the uri of an adaptive video source, such as an hls or dash stream, to an absolute url. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/sdk/core-modules/sdk/media" target="_blank" rel="noopener noreferrer">New method: getAdaptiveVideoUrl() in the SDK Media API (Version 1.21.20)</a>
+          <p class="summary">The SDK Media API now includes a getAdaptiveVideoUrl() method. Use it to convert the URI of an adaptive video source, such as an HLS or DASH stream, to an absolute URL.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: email marketing a/b tests api (version 1.0.24) the a/b tests api lets you compare 2 email marketing campaigns to find out which one performs better with a site&#x27;s contacts. use it to run an a/b test immediately or schedule it for later, and to automatically send the variant with the... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/marketing/emails/email-marketing/a-b-tests-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Email Marketing A/B Tests API (Version 1.0.24)</a>
+          <p class="summary">The A/B Tests API lets you compare 2 email marketing campaigns to find out which one performs better with a site&#x27;s contacts. Use it to run an A/B test immediately or schedule it for later, and to automatically send the variant with the...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">10 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: enterprise archive info v1 api (version 1.0.28) the archive info api lets you work with archives of a site&#x27;s pages as they went live when a submission&#x27;s changes were published. an archive holds the captured pages, a pdf of their screenshots, and the status of the capture. use it to... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/enterprise/approvals-workflow/archive-info-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Enterprise Archive Info V1 API (Version 1.0.28)</a>
+          <p class="summary">The Archive Info API lets you work with archives of a site&#x27;s pages as they went live when a submission&#x27;s changes were published. An archive holds the captured pages, a PDF of their screenshots, and the status of the capture. Use it to...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: inquiries services app settings api (version 1.0.4) the services app settings api lets you retrieve the id of a site&#x27;s inquiry form. use the id to retrieve the form or the inquiries that site visitors sent about the site&#x27;s services. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/inquiries/services-app-settings-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Inquiries Services App Settings API (Version 1.0.4)</a>
+          <p class="summary">The Services App Settings API lets you retrieve the ID of a site&#x27;s inquiry form. Use the ID to retrieve the form or the inquiries that site visitors sent about the site&#x27;s services.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: notifications members viewer feed notification v1 api the members viewer feed notification v1 api lets you work with a site member&#x27;s notification feed. use it to build a notification bell: show unseen counts, list notifications, mark them as seen or read, and delete them. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/notifications/notifications-feed/members-viewer-feed-notification-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Notifications Members Viewer Feed Notification V1 API</a>
+          <p class="summary">The Members Viewer Feed Notification V1 API lets you work with a site member&#x27;s notification feed. Use it to build a notification bell: show unseen counts, list notifications, mark them as seen or read, and delete them.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: online programs preview members api (version 1.0.261) the preview members api lets you give site members preview access to selected steps of an online program. a preview member is a record that links a site member to a program. it&#x27;s removed automatically when the member becomes a participant... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/online-programs/preview-members/introduction" target="_blank" rel="noopener noreferrer">New release: Online Programs Preview Members API (Version 1.0.261)</a>
+          <p class="summary">The Preview Members API lets you give site members preview access to selected steps of an online program. A preview member is a record that links a site member to a program. It&#x27;s removed automatically when the member becomes a participant...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">09 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: seo keyword metrics v1 api (version 1.0.128) the keyword metrics api lets you look up how often people search for keywords and how much advertisers compete for them. use it to compare up to ten keywords for a country and choose which to target on a site&#x27;s pages. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/seo/keyword-metrics-v1/introduction" target="_blank" rel="noopener noreferrer">New release: SEO Keyword Metrics V1 API (Version 1.0.128)</a>
+          <p class="summary">The Keyword Metrics API lets you look up how often people search for keywords and how much advertisers compete for them. Use it to compare up to ten keywords for a country and choose which to target on a site&#x27;s pages.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new tutorial: build an image carousel app with the wix cli a new video tutorial shows how to build an image carousel app with the wix cli. the app includes a dashboard page, a dashboard modal, an editor react component, and data collections. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/build-apps/get-started/tutorials/index-of-tutorials" target="_blank" rel="noopener noreferrer">New tutorial: Build an image carousel app with the Wix CLI</a>
+          <p class="summary">A new video tutorial shows how to build an image carousel app with the Wix CLI. The app includes a dashboard page, a dashboard modal, an editor React component, and data collections.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">09 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing claude opus 5.6 and claude sonnet 5.6 on aws both new anthropic models can be called through amazon bedrock and claude platform on aws, with guidance on how to pair the two for coding and professional work. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</a>
+          <p class="summary">Both new Anthropic models can be called through Amazon Bedrock and Claude Platform on AWS, with guidance on how to pair the two for coding and professional work.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing gpt-live-1.2 with full-duplex video the model is in chatgpt and the api, and can watch shared video while listening and replying in real time, which opens up live visual assistant features. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">Introducing GPT-Live-1.2 with full-duplex video</a>
+          <p class="summary">The model is in ChatGPT and the API, and can watch shared video while listening and replying in real time, which opens up live visual assistant features.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">18 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing glm 5.4 on amazon bedrock z.ai&#x27;s latest flagship model can now be called from python on aws and connected to opencode as an alternative for ai-assisted coding. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Introducing GLM 5.4 on Amazon Bedrock</a>
+          <p class="summary">Z.ai&#x27;s latest flagship model can now be called from Python on AWS and connected to OpenCode as an alternative for AI-assisted coding.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">19 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="the finest qwen4 harness adapters: a single lora adapter for efficient agentic coding at every reasoning level a single lora adapter tunes qwen4 for efficient agentic coding across all of its reasoning levels. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener noreferrer">The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</a>
+          <p class="summary">A single LoRA adapter tunes Qwen4 for efficient agentic coding across all of its reasoning levels.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">18 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="up to 4.5x faster lfm3 on laptops and phones with dflash2 drafters dflash2 draft models speed up lfm3 inference by as much as 4.5 times on consumer laptops and phones, making on-device features more practical. hugging face">
+        <td class="topic">
+          <a class="title" href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" target="_blank" rel="noopener noreferrer">Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</a>
+          <p class="summary">DFlash2 draft models speed up LFM3 inference by as much as 4.5 times on consumer laptops and phones, making on-device features more practical.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hugging Face</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="openai wants partners for gpt-ada, a powerful unreleased ai model the company is inviting outside collaborators to test its powerful unreleased model before any general availability. techcrunch ai">
+        <td class="topic">
+          <a class="title" href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener noreferrer">OpenAI wants partners for GPT-Ada, a powerful unreleased AI model</a>
+          <p class="summary">The company is inviting outside collaborators to test its powerful unreleased model before any general availability.</p>
+        </td>
+        <td class="meta">
+          <span class="source">TechCrunch AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="calibrate llm judges with human experts using dataset generation in amazon bedrock agentcore evaluation bedrock agentcore can build calibration sets from stored sessions so you can check an automated llm grader against expert scores and version both the judge and the dataset. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/" target="_blank" rel="noopener noreferrer">Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</a>
+          <p class="summary">Bedrock AgentCore can build calibration sets from stored sessions so you can check an automated LLM grader against expert scores and version both the judge and the dataset.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="instinct is the first ai agent given access to amazon listings amazon has approved a third-party personal assistant to include its listings in product recommendations after blocking other agents, which matters for anyone building agentic commerce. the verge ai">
+        <td class="topic">
+          <a class="title" href="https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration" target="_blank" rel="noopener noreferrer">Instinct is the first AI agent given access to Amazon listings</a>
+          <p class="summary">Amazon has approved a third-party personal assistant to include its listings in product recommendations after blocking other agents, which matters for anyone building agentic commerce.</p>
+        </td>
+        <td class="meta">
+          <span class="source">The Verge AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing embeddinggemma for biomedicine google has released a variant of its small embedding model aimed at biomedical text, relevant to search and retrieval on health-related sites. google ai">
+        <td class="topic">
+          <a class="title" href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener noreferrer">Introducing EmbeddingGemma for Biomedicine</a>
+          <p class="summary">Google has released a variant of its small embedding model aimed at biomedical text, relevant to search and retrieval on health-related sites.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Google AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="chrome 157 ships html-in-canvas: letting live dom render inside 2d, webgl and webgpu scenes live, interactive html can now be drawn inside 2d, webgl and webgpu canvases by default while keeping accessibility, text selection, autofill and devtools inspection. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.infoq.com/news/2026/12/chrome-html-in-canvas" target="_blank" rel="noopener noreferrer">Chrome 157 Ships HTML-in-Canvas: Letting Live DOM Render Inside 2D, WebGL and WebGPU Scenes</a>
+          <p class="summary">Live, interactive HTML can now be drawn inside 2D, WebGL and WebGPU canvases by default while keeping accessibility, text selection, autofill and DevTools inspection.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="issue #816: bun 1.5 compiles javascript to machine code — javascript weekly version 1.5 can build javascript and typescript into faster-starting, lower-memory native executables and adds a built-in type checker, linter and formatter, though a warmed-up jit can still win on throughput. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://javascriptweekly.com/issues/816" target="_blank" rel="noopener noreferrer">Issue #816: Bun 1.5 compiles JavaScript to machine code — JavaScript Weekly</a>
+          <p class="summary">Version 1.5 can build JavaScript and TypeScript into faster-starting, lower-memory native executables and adds a built-in type checker, linter and formatter, though a warmed-up JIT can still win on throughput.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="web personalisation above the fold without the layout shift cost marking a small script as render-blocking delays first paint until it applies stored data such as recent searches, preventing personalised content from shifting the page. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost" target="_blank" rel="noopener noreferrer">Web Personalisation above the fold without the Layout Shift cost</a>
+          <p class="summary">Marking a small script as render-blocking delays first paint until it applies stored data such as recent searches, preventing personalised content from shifting the page.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="highlights from git 2.98 the new release makes pushes to large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/open-source/git/highlights-from-git-2-98/" target="_blank" rel="noopener noreferrer">Highlights from Git 2.98</a>
+          <p class="summary">The new release makes pushes to large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="introducing the nx cloud cli a beta command line tool gives coding agents failed tasks, full logs and suggested ci fixes as json, so they no longer need to scrape github actions output. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://nx.dev/blog/nx-cloud-cli" target="_blank" rel="noopener noreferrer">Introducing the Nx Cloud CLI</a>
+          <p class="summary">A beta command line tool gives coding agents failed tasks, full logs and suggested CI fixes as JSON, so they no longer need to scrape GitHub Actions output.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="how github copilot fusion picks a model, and other questions from github copilot day the answers explain how copilot chooses a model automatically and cover tuning code reviews, building automations and keeping ai costs predictable. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank" rel="noopener noreferrer">How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day</a>
+          <p class="summary">The answers explain how Copilot chooses a model automatically and cover tuning code reviews, building automations and keeping AI costs predictable.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">18 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="these are the copilot skills github employees use every day real examples of reusable copilot skills show which everyday tasks are worth automating and how to write your own. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/" target="_blank" rel="noopener noreferrer">These are the Copilot skills GitHub employees use every day</a>
+          <p class="summary">Real examples of reusable Copilot skills show which everyday tasks are worth automating and how to write your own.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="the &lt;datasette-lite&gt; web component (datasette advent day 20) a web component now offers a documented way to embed an in-browser sqlite data explorer, running on webassembly, in your own site without a server backend. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/" target="_blank" rel="noopener noreferrer">The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</a>
+          <p class="summary">A web component now offers a documented way to embed an in-browser SQLite data explorer, running on WebAssembly, in your own site without a server backend.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="ai software factories: a hands-on look at the tools and workflows a hands-on comparison of agent platforms for automating pull request review, code changes and merging found overcut got the furthest. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://lirantal.com/blog/ai-software-factories" target="_blank" rel="noopener noreferrer">AI Software Factories: A Hands-On Look at the Tools and Workflows</a>
+          <p class="summary">A hands-on comparison of agent platforms for automating pull request review, code changes and merging found Overcut got the furthest.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="ai-assisted discovery of legacy systems: recovering business context and system structure in apache ofbiz a case study found that having claude write code scanners, rather than read source directly, gave repeatable and verifiable results when mapping a legacy system, a useful approach for inherited client codebases. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.infoq.com/articles/ai-legacy-system-discovery-ofbiz" target="_blank" rel="noopener noreferrer">AI-Assisted Discovery of Legacy Systems: Recovering Business Context and System Structure in Apache OFBiz</a>
+          <p class="summary">A case study found that having Claude write code scanners, rather than read source directly, gave repeatable and verifiable results when mapping a legacy system, a useful approach for inherited client codebases.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="datainsights composer: byok, data binding, developer control the tool turns natural language prompts into charts while sending the model only the prompt and metadata rather than dataset records, and it works with kendoreact. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.telerik.com/blogs/how-datainsights-composer-works-byok-data-binding-developer-control" target="_blank" rel="noopener noreferrer">DatAInsights Composer: BYOK, Data Binding, Developer Control</a>
+          <p class="summary">The tool turns natural language prompts into charts while sending the model only the prompt and metadata rather than dataset records, and it works with KendoReact.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="open source local ai for text, speech, and llms with memory on macos a free native macos app adds text generation, transcription and speech to any application through one hotkey, running fully on-device or optionally through bedrock. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" target="_blank" rel="noopener noreferrer">Open source local AI for text, speech, and LLMs with memory on macOS</a>
+          <p class="summary">A free native macOS app adds text generation, transcription and speech to any application through one hotkey, running fully on-device or optionally through Bedrock.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="empty" id="empty">No updates match that filter.</div>
+  </div>
+
+  <footer>
+    <span>43 updates</span>
+    <span>Covering updates since 17 Dec, 17:40 IST</span>
+    <span>Every title links to its original source</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var rows   = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var chips  = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search = document.getElementById('search');
+  var empty  = document.getElementById('empty');
+  var active = 'all';
+
+  function apply() {
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okSection = active === 'all' || row.dataset.section === active;
+      var okText = !q || row.dataset.haystack.indexOf(q) !== -1;
+      var show = okSection && okText;
+      row.hidden = !show;
+      if (show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      active = chip.dataset.filter;
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      apply();
+    });
+  });
+
+  search.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
