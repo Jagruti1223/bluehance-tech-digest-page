@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Tech Update - 22 Dec 2026</title>
+<title>Daily Tech Update - 23 Dec 2026</title>
 <meta name="description" content="Daily AI, developer tooling and Wix platform updates for the Bluehance 360 engineering team.">
 <!-- The page is served from a public repo so GitHub Pages can host it without a
      paid plan. The content is public tech news, but it carries the company name,
@@ -323,13 +323,13 @@ footer {
   <header class="masthead">
     <div class="eyebrow">Bluehance 360 &middot; Engineering</div>
     <h1>Daily Tech Update</h1>
-    <div class="dateline">Tuesday, 22 December 2026</div>
+    <div class="dateline">Wednesday, 23 December 2026</div>
     <a class="archive-link" href="https://jagruti1223.github.io/bluehance-tech-digest-page/archive/">Previous days</a>
   </header>
 
   <div class="controls">
     <div class="chips">
-      <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">43</span></button><button class="chip" data-filter="wix" aria-pressed="false">Wix<span class="n">22</span></button><button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Models<span class="n">9</span></button><button class="chip" data-filter="dev" aria-pressed="false">Dev Tools<span class="n">12</span></button>
+      <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">42</span></button><button class="chip" data-filter="wix" aria-pressed="false">Wix<span class="n">22</span></button><button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Models<span class="n">12</span></button><button class="chip" data-filter="dev" aria-pressed="false">Dev Tools<span class="n">8</span></button>
     </div>
     <input id="search" class="search" type="search" placeholder="Search titles, sources, summaries"
            autocomplete="off" aria-label="Search updates">
@@ -389,16 +389,27 @@ footer {
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="wix" data-haystack="new feature: install apps from another site with the wix cli for origami the wix origami install-app command now has a --from-catalog flag. use it to install the apps that another site uses and a site lacks, for example before you copy that site&#x27;s code into the site. wix developer changelog">
+      <tr data-section="wix" data-haystack="new feature: dry run for installing apps from another site with the wix cli for origami the wix origami install-app command now has a --dry-run flag. use it with --from-catalog to list the apps that the command would install from another site, without importing, installing, or exporting anything. wix developer changelog">
         <td class="topic">
-          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-install-app" target="_blank" rel="noopener noreferrer">New feature: Install apps from another site with the Wix CLI for Origami</a>
-          <p class="summary">The wix origami install-app command now has a --from-catalog flag. Use it to install the apps that another site uses and a site lacks, for example before you copy that site&#x27;s code into the site.</p>
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-install-app" target="_blank" rel="noopener noreferrer">New feature: Dry run for installing apps from another site with the Wix CLI for Origami</a>
+          <p class="summary">The wix origami install-app command now has a --dry-run flag. Use it with --from-catalog to list the apps that the command would install from another site, without importing, installing, or exporting anything.</p>
         </td>
         <td class="meta">
           <span class="source">Wix Developer Changelog</span>
           <span class="section-tag">Wix</span>
         </td>
-        <td class="date">20 Dec</td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: non-interactive wix app dev in the wix cli for apps you can now run wix app dev in ci jobs and scripts without prompts. it prints the current development site and your preview links. a new wix app dev consent-tunneling subcommand lets you save your consent to secure development tunnels... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-apps/command-reference/project-commands/dev" target="_blank" rel="noopener noreferrer">New feature: Non-interactive wix app dev in the Wix CLI for apps</a>
+          <p class="summary">You can now run wix app dev in CI jobs and scripts without prompts. It prints the current development site and your preview links. A new wix app dev consent-tunneling subcommand lets you save your consent to secure development tunnels...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
       </tr>
       <tr data-section="wix" data-haystack="new feature: post-installation urls for apps you can now add post-installation urls in your app&#x27;s settings. use them to redirect wix users to your own pages after they install your app from your website with an install link. wix developer changelog">
         <td class="topic">
@@ -410,17 +421,6 @@ footer {
           <span class="section-tag">Wix</span>
         </td>
         <td class="date">20 Dec</td>
-      </tr>
-      <tr data-section="wix" data-haystack="new feature: seo tags for online programs pages in wix-managed headless projects wix-managed headless projects built with astro can now fetch and render seo tags on online programs program pages. online programs joins stores, bookings, events, and blog as a supported item page type. wix developer changelog">
-        <td class="topic">
-          <a class="title" href="https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/feature-guides/seo/add-seo-support-to-item-pages" target="_blank" rel="noopener noreferrer">New feature: SEO tags for Online Programs pages in Wix-managed headless projects</a>
-          <p class="summary">Wix-managed headless projects built with Astro can now fetch and render SEO tags on Online Programs program pages. Online Programs joins Stores, Bookings, Events, and Blog as a supported item page type.</p>
-        </td>
-        <td class="meta">
-          <span class="source">Wix Developer Changelog</span>
-          <span class="section-tag">Wix</span>
-        </td>
-        <td class="date">09 Dec</td>
       </tr>
       <tr data-section="wix" data-haystack="new feature: site branch commands in the wix cli for origami the wix cli for origami now has commands to manage a site&#x27;s branches. use wix origami branches to list them, wix origami delete-branch to delete one, and wix origami set-default-branch to change a site&#x27;s default branch. wix developer changelog">
         <td class="topic">
@@ -444,6 +444,17 @@ footer {
         </td>
         <td class="date">20 Dec</td>
       </tr>
+      <tr data-section="wix" data-haystack="new feature: video uploads in the wix cli for origami the wix origami upload-media command now uploads videos that an exported site adds from a url or from a file on your computer, in addition to images. use it to get a site&#x27;s videos into the media manager before you import the site. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-upload-media" target="_blank" rel="noopener noreferrer">New feature: Video uploads in the Wix CLI for Origami</a>
+          <p class="summary">The wix origami upload-media command now uploads videos that an exported site adds from a URL or from a file on your computer, in addition to images. Use it to get a site&#x27;s videos into the Media Manager before you import the site.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
       <tr data-section="wix" data-haystack="new feature: wix cli release check for code changed outside the cli the wix release command now checks whether a site&#x27;s code was last changed outside the wix cli before it uploads anything, and stops before overwriting that change unless you confirm. use the new --force flag to skip the check. after it... wix developer changelog">
         <td class="topic">
           <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-headless/command-reference/project-commands/release" target="_blank" rel="noopener noreferrer">New feature: Wix CLI release check for code changed outside the CLI</a>
@@ -465,6 +476,17 @@ footer {
           <span class="section-tag">Wix</span>
         </td>
         <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: channels account code v1 api (version 1.0.13) the account code v1 api now includes a delete account codes by batch label method. use it to revoke every unredeemed invite link in a batch at once. when you generate invite links, you can now group them with a batch label. a new account... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/channels/eligibility/account-code-v1/delete-account-codes-by-batch-label" target="_blank" rel="noopener noreferrer">New method: Channels Account Code V1 API (Version 1.0.13)</a>
+          <p class="summary">The Account Code V1 API now includes a Delete Account Codes By Batch Label method. Use it to revoke every unredeemed invite link in a batch at once. When you generate invite links, you can now group them with a batch label. A new Account...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
       </tr>
       <tr data-section="wix" data-haystack="new method: create git code store project branch (version 1.0.12) the git code store projects api now includes a create git code store project branch method. use it to create a branch from an existing branch, at its head or at an earlier commit, so you can commit code to it later. wix developer changelog">
         <td class="topic">
@@ -554,17 +576,6 @@ footer {
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="wix" data-haystack="new release: online programs preview members api (version 1.0.261) the preview members api lets you give site members preview access to selected steps of an online program. a preview member is a record that links a site member to a program. it&#x27;s removed automatically when the member becomes a participant... wix developer changelog">
-        <td class="topic">
-          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/online-programs/preview-members/introduction" target="_blank" rel="noopener noreferrer">New release: Online Programs Preview Members API (Version 1.0.261)</a>
-          <p class="summary">The Preview Members API lets you give site members preview access to selected steps of an online program. A preview member is a record that links a site member to a program. It&#x27;s removed automatically when the member becomes a participant...</p>
-        </td>
-        <td class="meta">
-          <span class="source">Wix Developer Changelog</span>
-          <span class="section-tag">Wix</span>
-        </td>
-        <td class="date">09 Dec</td>
-      </tr>
       <tr data-section="wix" data-haystack="new release: seo keyword metrics v1 api (version 1.0.128) the keyword metrics api lets you look up how often people search for keywords and how much advertisers compete for them. use it to compare up to ten keywords for a country and choose which to target on a site&#x27;s pages. wix developer changelog">
         <td class="topic">
           <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/seo/keyword-metrics-v1/introduction" target="_blank" rel="noopener noreferrer">New release: SEO Keyword Metrics V1 API (Version 1.0.128)</a>
@@ -576,21 +587,10 @@ footer {
         </td>
         <td class="date">13 Dec</td>
       </tr>
-      <tr data-section="wix" data-haystack="new tutorial: build an image carousel app with the wix cli a new video tutorial shows how to build an image carousel app with the wix cli. the app includes a dashboard page, a dashboard modal, an editor react component, and data collections. wix developer changelog">
-        <td class="topic">
-          <a class="title" href="https://dev.wix.com/docs/build-apps/get-started/tutorials/index-of-tutorials" target="_blank" rel="noopener noreferrer">New tutorial: Build an image carousel app with the Wix CLI</a>
-          <p class="summary">A new video tutorial shows how to build an image carousel app with the Wix CLI. The app includes a dashboard page, a dashboard modal, an editor React component, and data collections.</p>
-        </td>
-        <td class="meta">
-          <span class="source">Wix Developer Changelog</span>
-          <span class="section-tag">Wix</span>
-        </td>
-        <td class="date">09 Dec</td>
-      </tr>
-      <tr data-section="ai" data-haystack="introducing claude opus 5.6 and claude sonnet 5.6 on aws both new anthropic models can be called through amazon bedrock and claude platform on aws, with guidance on how to pair the two for coding and professional work. aws machine learning">
+      <tr data-section="ai" data-haystack="introducing claude opus 5.6 and claude sonnet 5.6 on aws both new 5.6 models can be used through amazon bedrock or claude platform on aws, with guidance on how the two work together and how to start building. aws machine learning">
         <td class="topic">
           <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</a>
-          <p class="summary">Both new Anthropic models can be called through Amazon Bedrock and Claude Platform on AWS, with guidance on how to pair the two for coding and professional work.</p>
+          <p class="summary">Both new 5.6 models can be used through Amazon Bedrock or Claude Platform on AWS, with guidance on how the two work together and how to start building.</p>
         </td>
         <td class="meta">
           <span class="source">AWS Machine Learning</span>
@@ -598,21 +598,10 @@ footer {
         </td>
         <td class="date">22 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="introducing gpt-live-1.2 with full-duplex video the model is in chatgpt and the api, and can watch shared video while listening and replying in real time, which opens up live visual assistant features. openai">
-        <td class="topic">
-          <a class="title" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">Introducing GPT-Live-1.2 with full-duplex video</a>
-          <p class="summary">The model is in ChatGPT and the API, and can watch shared video while listening and replying in real time, which opens up live visual assistant features.</p>
-        </td>
-        <td class="meta">
-          <span class="source">OpenAI</span>
-          <span class="section-tag">AI &amp; Models</span>
-        </td>
-        <td class="date">18 Dec</td>
-      </tr>
-      <tr data-section="ai" data-haystack="introducing glm 5.4 on amazon bedrock z.ai&#x27;s latest flagship model can now be called from python on aws and connected to opencode as an alternative for ai-assisted coding. aws machine learning">
+      <tr data-section="ai" data-haystack="introducing glm 5.4 on amazon bedrock z.ai&#x27;s latest flagship can be called from python through bedrock apis and connected to opencode for ai-assisted coding. aws machine learning">
         <td class="topic">
           <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Introducing GLM 5.4 on Amazon Bedrock</a>
-          <p class="summary">Z.ai&#x27;s latest flagship model can now be called from Python on AWS and connected to OpenCode as an alternative for AI-assisted coding.</p>
+          <p class="summary">Z.ai&#x27;s latest flagship can be called from Python through Bedrock APIs and connected to OpenCode for AI-assisted coding.</p>
         </td>
         <td class="meta">
           <span class="source">AWS Machine Learning</span>
@@ -620,43 +609,32 @@ footer {
         </td>
         <td class="date">19 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="the finest qwen4 harness adapters: a single lora adapter for efficient agentic coding at every reasoning level a single lora adapter tunes qwen4 for efficient agentic coding across all of its reasoning levels. hugging face">
+      <tr data-section="ai" data-haystack="gpt-ada joins 6.3 astra in microsoft foundry: frontier intelligence for the world’s hardest problems, from the cloud customers trust access to the openai model on azure is currently a private preview limited to selected customers, so most teams cannot deploy it yet. microsoft azure">
         <td class="topic">
-          <a class="title" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener noreferrer">The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</a>
-          <p class="summary">A single LoRA adapter tunes Qwen4 for efficient agentic coding across all of its reasoning levels.</p>
+          <a class="title" href="https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/" target="_blank" rel="noopener noreferrer">GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust</a>
+          <p class="summary">Access to the OpenAI model on Azure is currently a private preview limited to selected customers, so most teams cannot deploy it yet.</p>
         </td>
         <td class="meta">
-          <span class="source">Hugging Face</span>
-          <span class="section-tag">AI &amp; Models</span>
-        </td>
-        <td class="date">18 Dec</td>
-      </tr>
-      <tr data-section="ai" data-haystack="up to 4.5x faster lfm3 on laptops and phones with dflash2 drafters dflash2 draft models speed up lfm3 inference by as much as 4.5 times on consumer laptops and phones, making on-device features more practical. hugging face">
-        <td class="topic">
-          <a class="title" href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" target="_blank" rel="noopener noreferrer">Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</a>
-          <p class="summary">DFlash2 draft models speed up LFM3 inference by as much as 4.5 times on consumer laptops and phones, making on-device features more practical.</p>
-        </td>
-        <td class="meta">
-          <span class="source">Hugging Face</span>
+          <span class="source">Microsoft Azure</span>
           <span class="section-tag">AI &amp; Models</span>
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="openai wants partners for gpt-ada, a powerful unreleased ai model the company is inviting outside collaborators to test its powerful unreleased model before any general availability. techcrunch ai">
+      <tr data-section="ai" data-haystack="zuora closes the agent optimization loop: turning production traces for agentic rl with amazon bedrock agentcore and amazon sagemaker ai an incident triage agent was moved from claude sonnet 4.5 to the open-weight qwen3.6-27b using reinforcement learning on production traces alone, a practical pattern for replacing a hosted model. aws machine learning">
         <td class="topic">
-          <a class="title" href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener noreferrer">OpenAI wants partners for GPT-Ada, a powerful unreleased AI model</a>
-          <p class="summary">The company is inviting outside collaborators to test its powerful unreleased model before any general availability.</p>
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer">Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI</a>
+          <p class="summary">An incident triage agent was moved from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B using reinforcement learning on production traces alone, a practical pattern for replacing a hosted model.</p>
         </td>
         <td class="meta">
-          <span class="source">TechCrunch AI</span>
+          <span class="source">AWS Machine Learning</span>
           <span class="section-tag">AI &amp; Models</span>
         </td>
-        <td class="date">21 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="calibrate llm judges with human experts using dataset generation in amazon bedrock agentcore evaluation bedrock agentcore can build calibration sets from stored sessions so you can check an automated llm grader against expert scores and version both the judge and the dataset. aws machine learning">
+      <tr data-section="ai" data-haystack="open source local ai for text, speech, and llms with memory on macos a native mac app adds text generation, transcription and speech output to any application with one hotkey, running fully on-device or optionally using bedrock. aws machine learning">
         <td class="topic">
-          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/" target="_blank" rel="noopener noreferrer">Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</a>
-          <p class="summary">Bedrock AgentCore can build calibration sets from stored sessions so you can check an automated LLM grader against expert scores and version both the judge and the dataset.</p>
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" target="_blank" rel="noopener noreferrer">Open source local AI for text, speech, and LLMs with memory on macOS</a>
+          <p class="summary">A native Mac app adds text generation, transcription and speech output to any application with one hotkey, running fully on-device or optionally using Bedrock.</p>
         </td>
         <td class="meta">
           <span class="source">AWS Machine Learning</span>
@@ -664,65 +642,87 @@ footer {
         </td>
         <td class="date">22 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="instinct is the first ai agent given access to amazon listings amazon has approved a third-party personal assistant to include its listings in product recommendations after blocking other agents, which matters for anyone building agentic commerce. the verge ai">
+      <tr data-section="ai" data-haystack="nano banana 3 for automatic annotation image models can draft coco masks and bounding boxes for training data, but a test found stray patches that inflated many boxes, so human review is still required. daily.dev">
         <td class="topic">
-          <a class="title" href="https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration" target="_blank" rel="noopener noreferrer">Instinct is the first AI agent given access to Amazon listings</a>
-          <p class="summary">Amazon has approved a third-party personal assistant to include its listings in product recommendations after blocking other agents, which matters for anyone building agentic commerce.</p>
+          <a class="title" href="https://learnopencv.com/nano-banana-3-automatic-annotation" target="_blank" rel="noopener noreferrer">Nano Banana 3 for Automatic Annotation</a>
+          <p class="summary">Image models can draft COCO masks and bounding boxes for training data, but a test found stray patches that inflated many boxes, so human review is still required.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="what if your data analytics agent can learn in between requests? github describes an early experiment in which a data analytics agent learns between requests as a step toward improving itself. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noopener noreferrer">What if your data analytics agent can learn in between requests?</a>
+          <p class="summary">GitHub describes an early experiment in which a data analytics agent learns between requests as a step toward improving itself.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing openai voyager the new program gives selected companies and researchers access to openai&#x27;s next major capability advances for work on long-standing problems. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">Introducing OpenAI Voyager</a>
+          <p class="summary">The new program gives selected companies and researchers access to OpenAI&#x27;s next major capability advances for work on long-standing problems.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="an update on openai’s approach to safety cases openai explains how it assesses alignment, containment and monitoring when deciding whether to start or pause a training run. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/openai-safety-cases-update" target="_blank" rel="noopener noreferrer">An update on OpenAI’s approach to safety cases</a>
+          <p class="summary">OpenAI explains how it assesses alignment, containment and monitoring when deciding whether to start or pause a training run.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="build a self-correcting text-to-sql agent with semantic caching on amazon bedrock a single cloudformation template deploys a natural language query agent that corrects its own sql and caches by meaning across redshift, rds and snowflake. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock</a>
+          <p class="summary">A single CloudFormation template deploys a natural language query agent that corrects its own SQL and caches by meaning across Redshift, RDS and Snowflake.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="gpt-ada helps physicists make progress on decades-old problems two physics preprints report using the model to describe an accelerating universe and to advance real-time simulation of the standard model. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener noreferrer">GPT-Ada helps physicists make progress on decades-old problems</a>
+          <p class="summary">Two physics preprints report using the model to describe an accelerating universe and to advance real-time simulation of the Standard Model.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="mathematicians challenge openai to show its receipts researchers are questioning claimed solutions to major maths problems from openai and anthropic because the supporting work has not been fully shown, a reason to treat such capability claims cautiously. the verge ai">
+        <td class="topic">
+          <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize" target="_blank" rel="noopener noreferrer">Mathematicians challenge OpenAI to show its receipts</a>
+          <p class="summary">Researchers are questioning claimed solutions to major maths problems from OpenAI and Anthropic because the supporting work has not been fully shown, a reason to treat such capability claims cautiously.</p>
         </td>
         <td class="meta">
           <span class="source">The Verge AI</span>
           <span class="section-tag">AI &amp; Models</span>
         </td>
-        <td class="date">21 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
-      <tr data-section="ai" data-haystack="introducing embeddinggemma for biomedicine google has released a variant of its small embedding model aimed at biomedical text, relevant to search and retrieval on health-related sites. google ai">
-        <td class="topic">
-          <a class="title" href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener noreferrer">Introducing EmbeddingGemma for Biomedicine</a>
-          <p class="summary">Google has released a variant of its small embedding model aimed at biomedical text, relevant to search and retrieval on health-related sites.</p>
-        </td>
-        <td class="meta">
-          <span class="source">Google AI</span>
-          <span class="section-tag">AI &amp; Models</span>
-        </td>
-        <td class="date">17 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="chrome 157 ships html-in-canvas: letting live dom render inside 2d, webgl and webgpu scenes live, interactive html can now be drawn inside 2d, webgl and webgpu canvases by default while keeping accessibility, text selection, autofill and devtools inspection. daily.dev">
-        <td class="topic">
-          <a class="title" href="https://www.infoq.com/news/2026/12/chrome-html-in-canvas" target="_blank" rel="noopener noreferrer">Chrome 157 Ships HTML-in-Canvas: Letting Live DOM Render Inside 2D, WebGL and WebGPU Scenes</a>
-          <p class="summary">Live, interactive HTML can now be drawn inside 2D, WebGL and WebGPU canvases by default while keeping accessibility, text selection, autofill and DevTools inspection.</p>
-        </td>
-        <td class="meta">
-          <span class="source">daily.dev</span>
-          <span class="section-tag">Dev Tools</span>
-        </td>
-        <td class="date">22 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="issue #816: bun 1.5 compiles javascript to machine code — javascript weekly version 1.5 can build javascript and typescript into faster-starting, lower-memory native executables and adds a built-in type checker, linter and formatter, though a warmed-up jit can still win on throughput. daily.dev">
-        <td class="topic">
-          <a class="title" href="https://javascriptweekly.com/issues/816" target="_blank" rel="noopener noreferrer">Issue #816: Bun 1.5 compiles JavaScript to machine code — JavaScript Weekly</a>
-          <p class="summary">Version 1.5 can build JavaScript and TypeScript into faster-starting, lower-memory native executables and adds a built-in type checker, linter and formatter, though a warmed-up JIT can still win on throughput.</p>
-        </td>
-        <td class="meta">
-          <span class="source">daily.dev</span>
-          <span class="section-tag">Dev Tools</span>
-        </td>
-        <td class="date">22 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="web personalisation above the fold without the layout shift cost marking a small script as render-blocking delays first paint until it applies stored data such as recent searches, preventing personalised content from shifting the page. daily.dev">
-        <td class="topic">
-          <a class="title" href="https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost" target="_blank" rel="noopener noreferrer">Web Personalisation above the fold without the Layout Shift cost</a>
-          <p class="summary">Marking a small script as render-blocking delays first paint until it applies stored data such as recent searches, preventing personalised content from shifting the page.</p>
-        </td>
-        <td class="meta">
-          <span class="source">daily.dev</span>
-          <span class="section-tag">Dev Tools</span>
-        </td>
-        <td class="date">22 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="highlights from git 2.98 the new release makes pushes to large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues. github">
+      <tr data-section="dev" data-haystack="highlights from git 2.98 the release makes pushes into large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues. github">
         <td class="topic">
           <a class="title" href="https://blog.github.com/open-source/git/highlights-from-git-2-98/" target="_blank" rel="noopener noreferrer">Highlights from Git 2.98</a>
-          <p class="summary">The new release makes pushes to large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues.</p>
+          <p class="summary">The release makes pushes into large repositories faster and improves repositories that share objects through alternates, while groundwork for version 3.0 continues.</p>
         </td>
         <td class="meta">
           <span class="source">GitHub</span>
@@ -730,32 +730,32 @@ footer {
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="introducing the nx cloud cli a beta command line tool gives coding agents failed tasks, full logs and suggested ci fixes as json, so they no longer need to scrape github actions output. daily.dev">
+      <tr data-section="dev" data-haystack="amasty joins mariadb foundation as adobe commerce moves to mariadb adobe commerce 2.4.9 is the last release line to support mysql, so magento stores should plan a move to mariadb, now the default and recommended database. daily.dev">
         <td class="topic">
-          <a class="title" href="https://nx.dev/blog/nx-cloud-cli" target="_blank" rel="noopener noreferrer">Introducing the Nx Cloud CLI</a>
-          <p class="summary">A beta command line tool gives coding agents failed tasks, full logs and suggested CI fixes as JSON, so they no longer need to scrape GitHub Actions output.</p>
+          <a class="title" href="https://mariadb.org/amasty-joins-mariadb-foundation-as-adobe-commerce-moves-to-mariadb" target="_blank" rel="noopener noreferrer">Amasty joins MariaDB Foundation as Adobe Commerce moves to MariaDB</a>
+          <p class="summary">Adobe Commerce 2.4.9 is the last release line to support MySQL, so Magento stores should plan a move to MariaDB, now the default and recommended database.</p>
         </td>
         <td class="meta">
           <span class="source">daily.dev</span>
           <span class="section-tag">Dev Tools</span>
         </td>
-        <td class="date">22 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="how github copilot fusion picks a model, and other questions from github copilot day the answers explain how copilot chooses a model automatically and cover tuning code reviews, building automations and keeping ai costs predictable. github">
+      <tr data-section="dev" data-haystack="pgpool-ii 4.8.0 released. the postgresql connection pooler drops protocol version 2, which could break very old clients, and can now reload ssl certificates without a restart. daily.dev">
         <td class="topic">
-          <a class="title" href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank" rel="noopener noreferrer">How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day</a>
-          <p class="summary">The answers explain how Copilot chooses a model automatically and cover tuning code reviews, building automations and keeping AI costs predictable.</p>
+          <a class="title" href="https://www.postgresql.org/about/news/pgpool-ii-480-released-3503" target="_blank" rel="noopener noreferrer">Pgpool-II 4.8.0 released.</a>
+          <p class="summary">The PostgreSQL connection pooler drops protocol version 2, which could break very old clients, and can now reload SSL certificates without a restart.</p>
         </td>
         <td class="meta">
-          <span class="source">GitHub</span>
+          <span class="source">daily.dev</span>
           <span class="section-tag">Dev Tools</span>
         </td>
-        <td class="date">18 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="these are the copilot skills github employees use every day real examples of reusable copilot skills show which everyday tasks are worth automating and how to write your own. github">
+      <tr data-section="dev" data-haystack="these are the copilot skills github employees use every day real examples of daily automations from five staff members include guidance on writing your own reusable copilot skill. github">
         <td class="topic">
           <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/" target="_blank" rel="noopener noreferrer">These are the Copilot skills GitHub employees use every day</a>
-          <p class="summary">Real examples of reusable Copilot skills show which everyday tasks are worth automating and how to write your own.</p>
+          <p class="summary">Real examples of daily automations from five staff members include guidance on writing your own reusable Copilot skill.</p>
         </td>
         <td class="meta">
           <span class="source">GitHub</span>
@@ -763,10 +763,21 @@ footer {
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="the &lt;datasette-lite&gt; web component (datasette advent day 20) a web component now offers a documented way to embed an in-browser sqlite data explorer, running on webassembly, in your own site without a server backend. simon willison">
+      <tr data-section="dev" data-haystack="things mcp — now we’re cooking the things to-do app now has a model context protocol server, letting ai agents read and manage tasks without applescript workarounds. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://randsinrepose.com/archives/things-mcp-now-were-cooking" target="_blank" rel="noopener noreferrer">Things MCP — Now We’re Cooking</a>
+          <p class="summary">The Things to-do app now has a Model Context Protocol server, letting AI agents read and manage tasks without AppleScript workarounds.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="the &lt;datasette-lite&gt; web component (datasette advent day 20) a web component offers a way to embed the browser-only datasette data explorer on your own site using webassembly, with no server backend for the app. simon willison">
         <td class="topic">
           <a class="title" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/" target="_blank" rel="noopener noreferrer">The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</a>
-          <p class="summary">A web component now offers a documented way to embed an in-browser SQLite data explorer, running on WebAssembly, in your own site without a server backend.</p>
+          <p class="summary">A web component offers a way to embed the browser-only Datasette data explorer on your own site using WebAssembly, with no server backend for the app.</p>
         </td>
         <td class="meta">
           <span class="source">Simon Willison</span>
@@ -774,49 +785,27 @@ footer {
         </td>
         <td class="date">21 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="ai software factories: a hands-on look at the tools and workflows a hands-on comparison of agent platforms for automating pull request review, code changes and merging found overcut got the furthest. daily.dev">
+      <tr data-section="dev" data-haystack="pg_parallel_bulkload: parallel bulk loader for postgresql 18 parallel workers on postgresql 18 cut a benchmark load of about 9.5 million rows with six indexes from 41 seconds on one cpu to 4 seconds on 16. daily.dev">
         <td class="topic">
-          <a class="title" href="https://lirantal.com/blog/ai-software-factories" target="_blank" rel="noopener noreferrer">AI Software Factories: A Hands-On Look at the Tools and Workflows</a>
-          <p class="summary">A hands-on comparison of agent platforms for automating pull request review, code changes and merging found Overcut got the furthest.</p>
+          <a class="title" href="https://www.postgresql.org/about/news/pg_parallel_bulkload-parallel-bulk-loader-for-postgresql-18-3500" target="_blank" rel="noopener noreferrer">pg_parallel_bulkload: parallel bulk loader for PostgreSQL 18</a>
+          <p class="summary">Parallel workers on PostgreSQL 18 cut a benchmark load of about 9.5 million rows with six indexes from 41 seconds on one CPU to 4 seconds on 16.</p>
         </td>
         <td class="meta">
           <span class="source">daily.dev</span>
           <span class="section-tag">Dev Tools</span>
         </td>
-        <td class="date">22 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
-      <tr data-section="dev" data-haystack="ai-assisted discovery of legacy systems: recovering business context and system structure in apache ofbiz a case study found that having claude write code scanners, rather than read source directly, gave repeatable and verifiable results when mapping a legacy system, a useful approach for inherited client codebases. daily.dev">
+      <tr data-section="dev" data-haystack="from sql bridge to agent infrastructure: duckdb at hex rebuilding a notebook execution engine in rust around duckdb removed much of the pandas loading overhead and gave 4 to 15 times speedups on some internal apps. daily.dev">
         <td class="topic">
-          <a class="title" href="https://www.infoq.com/articles/ai-legacy-system-discovery-ofbiz" target="_blank" rel="noopener noreferrer">AI-Assisted Discovery of Legacy Systems: Recovering Business Context and System Structure in Apache OFBiz</a>
-          <p class="summary">A case study found that having Claude write code scanners, rather than read source directly, gave repeatable and verifiable results when mapping a legacy system, a useful approach for inherited client codebases.</p>
+          <a class="title" href="https://duckdb.org/2026/12/23/hex-agent-infrastructure.html" target="_blank" rel="noopener noreferrer">From SQL Bridge to Agent Infrastructure: DuckDB at Hex</a>
+          <p class="summary">Rebuilding a notebook execution engine in Rust around DuckDB removed much of the pandas loading overhead and gave 4 to 15 times speedups on some internal apps.</p>
         </td>
         <td class="meta">
           <span class="source">daily.dev</span>
           <span class="section-tag">Dev Tools</span>
         </td>
-        <td class="date">22 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="datainsights composer: byok, data binding, developer control the tool turns natural language prompts into charts while sending the model only the prompt and metadata rather than dataset records, and it works with kendoreact. daily.dev">
-        <td class="topic">
-          <a class="title" href="https://www.telerik.com/blogs/how-datainsights-composer-works-byok-data-binding-developer-control" target="_blank" rel="noopener noreferrer">DatAInsights Composer: BYOK, Data Binding, Developer Control</a>
-          <p class="summary">The tool turns natural language prompts into charts while sending the model only the prompt and metadata rather than dataset records, and it works with KendoReact.</p>
-        </td>
-        <td class="meta">
-          <span class="source">daily.dev</span>
-          <span class="section-tag">Dev Tools</span>
-        </td>
-        <td class="date">22 Dec</td>
-      </tr>
-      <tr data-section="dev" data-haystack="open source local ai for text, speech, and llms with memory on macos a free native macos app adds text generation, transcription and speech to any application through one hotkey, running fully on-device or optionally through bedrock. aws machine learning">
-        <td class="topic">
-          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" target="_blank" rel="noopener noreferrer">Open source local AI for text, speech, and LLMs with memory on macOS</a>
-          <p class="summary">A free native macOS app adds text generation, transcription and speech to any application through one hotkey, running fully on-device or optionally through Bedrock.</p>
-        </td>
-        <td class="meta">
-          <span class="source">AWS Machine Learning</span>
-          <span class="section-tag">Dev Tools</span>
-        </td>
-        <td class="date">22 Dec</td>
+        <td class="date">23 Dec</td>
       </tr>
       </tbody>
     </table>
@@ -824,8 +813,8 @@ footer {
   </div>
 
   <footer>
-    <span>43 updates</span>
-    <span>Covering updates since 17 Dec, 17:40 IST</span>
+    <span>42 updates</span>
+    <span>Covering updates since 18 Dec, 17:23 IST</span>
     <span>Every title links to its original source</span>
   </footer>
 </div>
