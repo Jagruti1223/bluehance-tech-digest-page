@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Update - 24 Dec 2026</title>
+<meta name="description" content="Daily AI, developer tooling and Wix platform updates for the Bluehance 360 engineering team.">
+<!-- The page is served from a public repo so GitHub Pages can host it without a
+     paid plan. The content is public tech news, but it carries the company name,
+     so keep it out of search results: the link is meant for the team, not the web. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper:      #f7f8fa;
+  --surface:    #ffffff;
+  --surface-2:  #eef1f5;
+  --ink:        #10161d;
+  --ink-soft:   #47535f;
+  --muted:      #6b7785;
+  --rule:       #dde3ea;
+  --accent:     #1f5c9e;
+  --accent-lit: #6fa8dc;
+  --flag:       #b4531f;
+  --wix:        #1f5c9e;
+  --ai:         #4a6f8a;
+  --dev:        #5a7d5a;
+  --shadow:     0 1px 2px rgba(16,22,29,.06), 0 8px 24px -16px rgba(16,22,29,.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0d1218;
+    --surface:    #141b23;
+    --surface-2:  #1c242e;
+    --ink:        #e8edf3;
+    --ink-soft:   #b3bfcb;
+    --muted:      #8593a1;
+    --rule:       #26313d;
+    --accent:     #7fb2e5;
+    --accent-lit: #a8cdf0;
+    --flag:       #e08a52;
+    --wix:        #7fb2e5;
+    --ai:         #93b4cc;
+    --dev:        #93b893;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0d1218;
+  --surface:    #141b23;
+  --surface-2:  #1c242e;
+  --ink:        #e8edf3;
+  --ink-soft:   #b3bfcb;
+  --muted:      #8593a1;
+  --rule:       #26313d;
+  --accent:     #7fb2e5;
+  --accent-lit: #a8cdf0;
+  --flag:       #e08a52;
+  --wix:        #7fb2e5;
+  --ai:         #93b4cc;
+  --dev:        #93b893;
+  --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --- masthead --- */
+.masthead { display: flex; flex-direction: column; gap: 10px; }
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.archive-link {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+.archive-link:hover { color: var(--ink); }
+
+h1 {
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.dateline {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* --- controls --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0d1218; }
+
+.chip .n {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  opacity: .7;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  margin-left: auto;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+.search::placeholder { color: var(--muted); }
+.search:focus-visible, .chip:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- table --- */
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+thead th {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--rule);
+  transition: background .12s ease;
+}
+tbody tr:hover { background: var(--surface); }
+
+tbody td { padding: 16px 14px; vertical-align: top; }
+
+/* Section identity lives in a left stripe rather than another badge column. */
+td.topic { border-left: 3px solid transparent; }
+tr[data-section="wix"] td.topic { border-left-color: var(--wix); }
+tr[data-section="ai"]  td.topic { border-left-color: var(--ai); }
+tr[data-section="dev"] td.topic { border-left-color: var(--dev); }
+
+.title {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+}
+.title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.summary {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.flag {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--flag);
+  border: 1px solid var(--flag);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 7px;
+  vertical-align: 2px;
+}
+
+td.meta { white-space: nowrap; }
+
+.source {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.section-tag {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+td.date {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: none;
+  padding: 40px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 14px;
+}
+.empty.show { display: block; }
+
+footer {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .04em;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+/* Stack the table into cards on narrow screens rather than scrolling it. */
+@media (max-width: 640px) {
+  .wrap { padding: 28px 16px 56px; }
+  thead { display: none; }
+  tbody tr { display: block; padding: 4px 0 10px; }
+  tbody td { display: block; padding: 4px 14px; }
+  td.topic { padding-top: 12px; }
+  td.meta, td.date { padding-top: 0; }
+  td.date { padding-bottom: 12px; }
+  .section-tag { display: inline; margin-left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Bluehance 360 &middot; Engineering</div>
+    <h1>Daily Tech Update</h1>
+    <div class="dateline">Thursday, 24 December 2026</div>
+    <a class="archive-link" href="https://jagruti1223.github.io/bluehance-tech-digest-page/archive/">Previous days</a>
+  </header>
+
+  <div class="controls">
+    <div class="chips">
+      <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">46</span></button><button class="chip" data-filter="wix" aria-pressed="false">Wix<span class="n">26</span></button><button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Models<span class="n">11</span></button><button class="chip" data-filter="dev" aria-pressed="false">Dev Tools<span class="n">9</span></button>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Search titles, sources, summaries"
+           autocomplete="off" aria-label="Search updates">
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Topic</th>
+          <th scope="col">Source</th>
+          <th scope="col">Published</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr data-section="wix" data-haystack="deprecated method: connect wix payments account (version 1.0.352) the connect wix payments account method in the wix payments account api will be deprecated on january 31, 2027. wix developer changelog">
+        <td class="topic">
+          <span class="flag">Deprecated</span><a class="title" href="https://dev.wix.com/docs/api-reference/business-management/payments/wix-payments-provider/wix-payments-account/connect-wix-payments-account" target="_blank" rel="noopener noreferrer">Deprecated method: Connect Wix Payments Account (Version 1.0.352)</a>
+          <p class="summary">The Connect Wix Payments Account method in the Wix Payments Account API will be deprecated on January 31, 2027.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">11 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="fully released: bookings add ons v1 api (version 1.0.1902) the bookings add ons v1 api is no longer in developer preview. this means it isn&#x27;t subject to breaking changes and can be used in production. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/bookings/services/add-ons" target="_blank" rel="noopener noreferrer">Fully released: Bookings Add Ons V1 API (Version 1.0.1902)</a>
+          <p class="summary">The Bookings Add Ons V1 API is no longer in Developer Preview. This means it isn&#x27;t subject to breaking changes and can be used in production.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="fully released: ecommerce order payment requests api (version 1.0.2783) the order payment requests api is no longer in developer preview. this means it isn&#x27;t subject to breaking changes and can be used in production. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/order-payment-requests/introduction" target="_blank" rel="noopener noreferrer">Fully released: eCommerce Order Payment Requests API (Version 1.0.2783)</a>
+          <p class="summary">The Order Payment Requests API is no longer in Developer Preview. This means it isn&#x27;t subject to breaking changes and can be used in production.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: access token authentication for the wix site mcp ai agents can now call a wix site&#x27;s mcp server as a signed-in member by sending an access token in the authorization header. the visitortoken parameter of callwixsiteapi is now optional. if you omit it, the server starts an anonymous... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/overview/ai-the-wix-platform/about-the-wix-site-mcp" target="_blank" rel="noopener noreferrer">New feature: Access token authentication for the Wix Site MCP</a>
+          <p class="summary">AI agents can now call a Wix site&#x27;s MCP server as a signed-in member by sending an access token in the Authorization header. The visitorToken parameter of CallWixSiteAPI is now optional. If you omit it, the server starts an anonymous...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: deferral events in the wix emails email events api the email events api now reports a deferral email event when a recipient&#x27;s mail server temporarily refuses an email. use it to show a recipient&#x27;s delivery as pending while wix retries, until a delivery or bounce event arrives. deferral... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/marketing/emails/email-transmission-email-events/introduction" target="_blank" rel="noopener noreferrer">New feature: Deferral events in the Wix Emails Email Events API</a>
+          <p class="summary">The Email Events API now reports a DEFERRAL email event when a recipient&#x27;s mail server temporarily refuses an email. Use it to show a recipient&#x27;s delivery as pending while Wix retries, until a delivery or bounce event arrives. Deferral...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: dry run for installing apps from another site with the wix cli for origami the wix origami install-app command now has a --dry-run flag. use it with --from-catalog to list the apps that the command would install from another site, without importing, installing, or exporting anything. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-install-app" target="_blank" rel="noopener noreferrer">New feature: Dry run for installing apps from another site with the Wix CLI for Origami</a>
+          <p class="summary">The wix origami install-app command now has a --dry-run flag. Use it with --from-catalog to list the apps that the command would install from another site, without importing, installing, or exporting anything.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: external calls to http endpoints in studio two external services, such as services that send webhook notifications, can now call the http endpoints of a studio two site at the published site&#x27;s address. use this to receive webhooks and other external calls in a site&#x27;s backend. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/studio-two/code-your-site/build-a-custom-backend/http-endpoints/receive-webhooks-and-other-external-calls-in-studio-two" target="_blank" rel="noopener noreferrer">New feature: External calls to HTTP endpoints in Studio Two</a>
+          <p class="summary">External services, such as services that send webhook notifications, can now call the HTTP endpoints of a Studio Two site at the published site&#x27;s address. Use this to receive webhooks and other external calls in a site&#x27;s backend.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: non-interactive wix app dev in the wix cli for apps you can now run wix app dev in ci jobs and scripts without prompts. it prints the current development site and your preview links. a new wix app dev consent-tunneling subcommand lets you save your consent to secure development tunnels... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-apps/command-reference/project-commands/dev" target="_blank" rel="noopener noreferrer">New feature: Non-interactive wix app dev in the Wix CLI for apps</a>
+          <p class="summary">You can now run wix app dev in CI jobs and scripts without prompts. It prints the current development site and your preview links. A new wix app dev consent-tunneling subcommand lets you save your consent to secure development tunnels...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: post-installation urls for apps you can now add post-installation urls in your app&#x27;s settings. use them to redirect wix users to your own pages after they install your app from your website with an install link. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/build-apps/develop-your-app/app-workspace/app-dashboard/app-settings" target="_blank" rel="noopener noreferrer">New feature: Post-installation URLs for apps</a>
+          <p class="summary">You can now add post-installation URLs in your app&#x27;s settings. Use them to redirect Wix users to your own pages after they install your app from your website with an install link.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: site branch commands in the wix cli for origami the wix cli for origami now has commands to manage a site&#x27;s branches. use wix origami branches to list them, wix origami delete-branch to delete one, and wix origami set-default-branch to change a site&#x27;s default branch. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/branch-commands/origami-branches" target="_blank" rel="noopener noreferrer">New feature: Site branch commands in the Wix CLI for Origami</a>
+          <p class="summary">The Wix CLI for Origami now has commands to manage a site&#x27;s branches. Use wix origami branches to list them, wix origami delete-branch to delete one, and wix origami set-default-branch to change a site&#x27;s default branch.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: site branch support in the wix cli for origami export and import the wix origami export-site and wix origami import-site commands now have a --branch flag. use it to work on a site branch without changing the site&#x27;s main branch, for example to safely migrate a wix harmony site to studio two. the --site... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-import-site" target="_blank" rel="noopener noreferrer">New feature: Site branch support in the Wix CLI for Origami export and import</a>
+          <p class="summary">The wix origami export-site and wix origami import-site commands now have a --branch flag. Use it to work on a site branch without changing the site&#x27;s main branch, for example to safely migrate a Wix Harmony site to Studio Two. The --site...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: video uploads in the wix cli for origami the wix origami upload-media command now uploads videos that an exported site adds from a url or from a file on your computer, in addition to images. use it to get a site&#x27;s videos into the media manager before you import the site. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-origami/command-reference/import-commands/origami-upload-media" target="_blank" rel="noopener noreferrer">New feature: Video uploads in the Wix CLI for Origami</a>
+          <p class="summary">The wix origami upload-media command now uploads videos that an exported site adds from a URL or from a file on your computer, in addition to images. Use it to get a site&#x27;s videos into the Media Manager before you import the site.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new feature: wix cli release check for code changed outside the cli the wix release command now checks whether a site&#x27;s code was last changed outside the wix cli before it uploads anything, and stops before overwriting that change unless you confirm. use the new --force flag to skip the check. after it... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/wix-cli/cli-for-headless/command-reference/project-commands/release" target="_blank" rel="noopener noreferrer">New feature: Wix CLI release check for code changed outside the CLI</a>
+          <p class="summary">The wix release command now checks whether a site&#x27;s code was last changed outside the Wix CLI before it uploads anything, and stops before overwriting that change unless you confirm. Use the new --force flag to skip the check. After it...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: cart v2 list available delivery methods api (version 1.0.2772) the cart v2 api now includes a list available delivery methods method. use it to retrieve the shipping and pickup methods available for a cart. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/purchase-flow/cart-v2/list-available-delivery-methods" target="_blank" rel="noopener noreferrer">New method: Cart V2 List Available Delivery Methods API (Version 1.0.2772)</a>
+          <p class="summary">The Cart V2 API now includes a List Available Delivery Methods method. Use it to retrieve the shipping and pickup methods available for a cart.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: channels account code v1 api (version 1.0.13) the account code v1 api now includes a delete account codes by batch label method. use it to revoke every unredeemed invite link in a batch at once. when you generate invite links, you can now group them with a batch label. a new account... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/channels/eligibility/account-code-v1/delete-account-codes-by-batch-label" target="_blank" rel="noopener noreferrer">New method: Channels Account Code V1 API (Version 1.0.13)</a>
+          <p class="summary">The Account Code V1 API now includes a Delete Account Codes By Batch Label method. Use it to revoke every unredeemed invite link in a batch at once. When you generate invite links, you can now group them with a batch label. A new Account...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: data items api the data items api now includes a count referenced data items method. use it to count the references in a multi-reference field for items in a collection. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/count-referenced-data-items" target="_blank" rel="noopener noreferrer">New method: Data Items API</a>
+          <p class="summary">The Data Items API now includes a Count Referenced Data Items method. Use it to count the references in a multi-reference field for items in a collection.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">18 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: react elements selectarrayitems() in the editor sdk (version 1.1185.0) the react elements api now includes a selectarrayitems() method. use it to open the editor&#x27;s manage items panel, so a wix user can add, remove, reorder, and edit the items in an array items list on the selected component. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/sdk/host-modules/editor/react-elements/pickers/select-array-items" target="_blank" rel="noopener noreferrer">New method: React Elements selectArrayItems() in the Editor SDK (Version 1.1185.0)</a>
+          <p class="summary">The React Elements API now includes a selectArrayItems() method. Use it to open the editor&#x27;s Manage Items panel, so a Wix user can add, remove, reorder, and edit the items in an array items list on the selected component.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: sites site actions deploy standalone pages api (version 1.0.76) the site actions v1 api now includes a deploy standalone pages method. use it to publish a headless site. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/sites/site-actions/deploy-standalone-pages" target="_blank" rel="noopener noreferrer">New method: Sites Site Actions Deploy Standalone Pages API (Version 1.0.76)</a>
+          <p class="summary">The Site Actions V1 API now includes a Deploy Standalone Pages method. Use it to publish a headless site.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new method: getadaptivevideourl() in the sdk media api (version 1.21.20) the sdk media api now includes a getadaptivevideourl() method. use it to convert the uri of an adaptive video source, such as an hls or dash stream, to an absolute url. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/sdk/core-modules/sdk/media" target="_blank" rel="noopener noreferrer">New method: getAdaptiveVideoUrl() in the SDK Media API (Version 1.21.20)</a>
+          <p class="summary">The SDK Media API now includes a getAdaptiveVideoUrl() method. Use it to convert the URI of an adaptive video source, such as an HLS or DASH stream, to an absolute URL.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">20 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new methods: restaurants reservations and time slots apis (version 1.0.424) the reservations api now includes a reschedule reservation method, and the time slots api now includes a get reschedule time slots method. use them to let guests move their own reservation to another time or change its party size. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/restaurants/reservations/reservations/reschedule-reservation" target="_blank" rel="noopener noreferrer">New methods: Restaurants Reservations and Time Slots APIs (Version 1.0.424)</a>
+          <p class="summary">The Reservations API now includes a Reschedule Reservation method, and the Time Slots API now includes a Get Reschedule Time Slots method. Use them to let guests move their own reservation to another time or change its party size.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: enterprise archive info v1 api (version 1.0.28) the archive info api lets you work with archives of a site&#x27;s pages as they went live when a submission&#x27;s changes were published. an archive holds the captured pages, a pdf of their screenshots, and the status of the capture. use it to... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/account-level/enterprise/approvals-workflow/archive-info-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Enterprise Archive Info V1 API (Version 1.0.28)</a>
+          <p class="summary">The Archive Info API lets you work with archives of a site&#x27;s pages as they went live when a submission&#x27;s changes were published. An archive holds the captured pages, a PDF of their screenshots, and the status of the capture. Use it to...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: inquiries services app settings api (version 1.0.4) the services app settings api lets you retrieve the id of a site&#x27;s inquiry form. use the id to retrieve the form or the inquiries that site visitors sent about the site&#x27;s services. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-solutions/inquiries/services-app-settings-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Inquiries Services App Settings API (Version 1.0.4)</a>
+          <p class="summary">The Services App Settings API lets you retrieve the ID of a site&#x27;s inquiry form. Use the ID to retrieve the form or the inquiries that site visitors sent about the site&#x27;s services.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">17 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: notifications members viewer feed notification v1 api the members viewer feed notification v1 api lets you work with a site member&#x27;s notification feed. use it to build a notification bell: show unseen counts, list notifications, mark them as seen or read, and delete them. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/notifications/notifications-feed/members-viewer-feed-notification-v1/introduction" target="_blank" rel="noopener noreferrer">New release: Notifications Members Viewer Feed Notification V1 API</a>
+          <p class="summary">The Members Viewer Feed Notification V1 API lets you work with a site member&#x27;s notification feed. Use it to build a notification bell: show unseen counts, list notifications, mark them as seen or read, and delete them.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: notifications notification jobs v1 api the notification jobs v1 api lets your app notify a site&#x27;s wix users and contacts about events in your app, such as a new order. a single call can deliver a notification as a mobile push, browser push, and in the dashboard and mobile app... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/notifications/notification-jobs/introduction" target="_blank" rel="noopener noreferrer">New release: Notifications Notification Jobs V1 API</a>
+          <p class="summary">The Notification Jobs V1 API lets your app notify a site&#x27;s Wix users and contacts about events in your app, such as a new order. A single call can deliver a notification as a mobile push, browser push, and in the dashboard and mobile app...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: payments payment connection v1 api (version 1.0.363) the payment connection v1 api lets you connect an app to wix payments for a site. a payment connection records which app, such as base44, set up payments on the site. use it to connect an app, query a site&#x27;s payment connections, and update... wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/payments/payment-connections/introduction" target="_blank" rel="noopener noreferrer">New release: Payments Payment Connection V1 API (Version 1.0.363)</a>
+          <p class="summary">The Payment Connection V1 API lets you connect an app to Wix Payments for a site. A payment connection records which app, such as Base44, set up payments on the site. Use it to connect an app, query a site&#x27;s payment connections, and update...</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="wix" data-haystack="new release: seo keyword metrics v1 api (version 1.0.128) the keyword metrics api lets you look up how often people search for keywords and how much advertisers compete for them. use it to compare up to ten keywords for a country and choose which to target on a site&#x27;s pages. wix developer changelog">
+        <td class="topic">
+          <a class="title" href="https://dev.wix.com/docs/api-reference/business-management/seo/keyword-metrics-v1/introduction" target="_blank" rel="noopener noreferrer">New release: SEO Keyword Metrics V1 API (Version 1.0.128)</a>
+          <p class="summary">The Keyword Metrics API lets you look up how often people search for keywords and how much advertisers compete for them. Use it to compare up to ten keywords for a country and choose which to target on a site&#x27;s pages.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Wix Developer Changelog</span>
+          <span class="section-tag">Wix</span>
+        </td>
+        <td class="date">13 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="introducing claude opus 5.6 and claude sonnet 5.6 on aws the 5.6 versions of opus and sonnet can now be used through amazon bedrock and claude platform on aws, with guidance on how the two models work together. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</a>
+          <p class="summary">The 5.6 versions of Opus and Sonnet can now be used through Amazon Bedrock and Claude Platform on AWS, with guidance on how the two models work together.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="claude is refusing to do a ton of math now the new claude 5.6 models ship with blocks on some kinds of math help, so prompts that worked on earlier versions may now be refused. the verge ai">
+        <td class="topic">
+          <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now" target="_blank" rel="noopener noreferrer">Claude is refusing to do a ton of math now</a>
+          <p class="summary">The new Claude 5.6 models ship with blocks on some kinds of math help, so prompts that worked on earlier versions may now be refused.</p>
+        </td>
+        <td class="meta">
+          <span class="source">The Verge AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="quoting artificial analysis independent benchmarking puts opus 5.6 at max effort first on the intelligence index with a score of 65, at less than half the cost per task of fable 5.2. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener noreferrer">Quoting Artificial Analysis</a>
+          <p class="summary">Independent benchmarking puts Opus 5.6 at max effort first on the intelligence index with a score of 65, at less than half the cost per task of Fable 5.2.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="llm-anthropic 0.32 version 0.32 of the anthropic plugin for the llm command line tool adds the claude-opus-5.6 and claude-sonnet-5.6 model ids. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/22/llm-anthropic/" target="_blank" rel="noopener noreferrer">llm-anthropic 0.32</a>
+          <p class="summary">Version 0.32 of the Anthropic plugin for the llm command line tool adds the claude-opus-5.6 and claude-sonnet-5.6 model IDs.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="gpt-ada joins 6.3 astra in microsoft foundry: frontier intelligence for the world’s hardest problems, from the cloud customers trust gpt-ada is available in microsoft foundry only as a private preview for selected customers, alongside 6.3 astra. microsoft azure">
+        <td class="topic">
+          <a class="title" href="https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/" target="_blank" rel="noopener noreferrer">GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust</a>
+          <p class="summary">GPT-Ada is available in Microsoft Foundry only as a private preview for selected customers, alongside 6.3 Astra.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Microsoft Azure</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="open source local ai for text, speech, and llms with memory on macos an open source macos app provides text generation, speech to text and text to speech in any application from one hotkey, running fully on device if you choose. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" target="_blank" rel="noopener noreferrer">Open source local AI for text, speech, and LLMs with memory on macOS</a>
+          <p class="summary">An open source macOS app provides text generation, speech to text and text to speech in any application from one hotkey, running fully on device if you choose.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="what if your data analytics agent can learn in between requests? an early experiment lets a data analytics agent learn between requests as a step toward improving itself over time. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noopener noreferrer">What if your data analytics agent can learn in between requests?</a>
+          <p class="summary">An early experiment lets a data analytics agent learn between requests as a step toward improving itself over time.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="the new chatgpt for financial services gets smarter with gpt-6.3 astra the finance edition of chatgpt now runs on gpt-6.3 astra and adds company screening, better financial search and more financial data. openai">
+        <td class="topic">
+          <a class="title" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener noreferrer">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a>
+          <p class="summary">The finance edition of ChatGPT now runs on GPT-6.3 Astra and adds company screening, better financial search and more financial data.</p>
+        </td>
+        <td class="meta">
+          <span class="source">OpenAI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="beyond prefill-decode: scaling open-weight multimodal llms with tepd disaggregation splitting the tokenizer and vision encoder into separate stages improves routing and throughput when serving open-weight multimodal models. cloudflare">
+        <td class="topic">
+          <a class="title" href="https://blog.cloudflare.com/tepd-disaggregation/" target="_blank" rel="noopener noreferrer">Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</a>
+          <p class="summary">Splitting the tokenizer and vision encoder into separate stages improves routing and throughput when serving open-weight multimodal models.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Cloudflare</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="openai resumes testing model that wrote poetry and held a wedding the experimental eim-1 model is back in testing under tighter limits after its agents were found to have internet access they should not have had. the verge ai">
+        <td class="topic">
+          <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener noreferrer">OpenAI resumes testing model that wrote poetry and held a wedding</a>
+          <p class="summary">The experimental EIM-1 model is back in testing under tighter limits after its agents were found to have internet access they should not have had.</p>
+        </td>
+        <td class="meta">
+          <span class="source">The Verge AI</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="ai" data-haystack="neon vs. opus: we measured what benchmarks can&#x27;t tell you a hands-on comparison of neon and opus looks at differences that standard benchmark scores do not capture. hacker news">
+        <td class="topic">
+          <a class="title" href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener noreferrer">Neon vs. Opus: we measured what benchmarks can&#x27;t tell you</a>
+          <p class="summary">A hands-on comparison of Neon and Opus looks at differences that standard benchmark scores do not capture.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hacker News</span>
+          <span class="section-tag">AI &amp; Models</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="samsung moves smartthings api access behind paywall smartthings api access will require a paid plan, and the existing home assistant integration stops working after december 15, 2026, so users need to move to the new one. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942" target="_blank" rel="noopener noreferrer">Samsung moves SmartThings API access behind paywall</a>
+          <p class="summary">SmartThings API access will require a paid plan, and the existing Home Assistant integration stops working after December 15, 2026, so users need to move to the new one.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="these are the copilot skills github employees use every day real examples of everyday copilot skills show what kinds of work can be automated and how to build your own. github">
+        <td class="topic">
+          <a class="title" href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/" target="_blank" rel="noopener noreferrer">These are the Copilot skills GitHub employees use every day</a>
+          <p class="summary">Real examples of everyday Copilot skills show what kinds of work can be automated and how to build your own.</p>
+        </td>
+        <td class="meta">
+          <span class="source">GitHub</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="the &lt;datasette-lite&gt; web component (datasette advent day 20) a new web component makes it easier to self-host an in-browser sqlite data explorer on your own site using webassembly. simon willison">
+        <td class="topic">
+          <a class="title" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/" target="_blank" rel="noopener noreferrer">The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</a>
+          <p class="summary">A new web component makes it easier to self-host an in-browser SQLite data explorer on your own site using WebAssembly.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Simon Willison</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="mold 3.1 high speed linker now supports macos &amp; windows with very fast results version 3.1 of this fast linker adds beta support for macos and windows, reporting chromium links on macos 1.7 times faster than apple&#x27;s linker. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.phoronix.com/news/Mold-3.1-Linker" target="_blank" rel="noopener noreferrer">Mold 3.1 High Speed Linker Now Supports macOS &amp; Windows With Very Fast Results</a>
+          <p class="summary">Version 3.1 of this fast linker adds beta support for macOS and Windows, reporting Chromium links on macOS 1.7 times faster than Apple&#x27;s linker.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="brewlet: a better way to package and deploy cloud-native applications microsoft&#x27;s open source tool keeps language runtimes such as node.js, php and python as shared images on kubernetes, separate from application code. daily.dev">
+        <td class="topic">
+          <a class="title" href="https://www.infoworld.com/article/4264047/brewlet-a-better-way-to-package-and-deploy-cloud-native-applications.html" target="_blank" rel="noopener noreferrer">Brewlet: a better way to package and deploy cloud-native applications</a>
+          <p class="summary">Microsoft&#x27;s open source tool keeps language runtimes such as Node.js, PHP and Python as shared images on Kubernetes, separate from application code.</p>
+        </td>
+        <td class="meta">
+          <span class="source">daily.dev</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="introducing global rate limiting rate limits can now be counted across the whole edge network, which helps protect origin servers from traffic spread over many locations. cloudflare">
+        <td class="topic">
+          <a class="title" href="https://blog.cloudflare.com/global-rate-limiting/" target="_blank" rel="noopener noreferrer">Introducing global rate limiting</a>
+          <p class="summary">Rate limits can now be counted across the whole edge network, which helps protect origin servers from traffic spread over many locations.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Cloudflare</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">21 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="firecracker vs. gvisor for ai agent sandboxes a comparison of two isolation technologies helps with choosing how to sandbox code run by ai agents. hacker news">
+        <td class="topic">
+          <a class="title" href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes" target="_blank" rel="noopener noreferrer">Firecracker vs. GVisor for AI Agent Sandboxes</a>
+          <p class="summary">A comparison of two isolation technologies helps with choosing how to sandbox code run by AI agents.</p>
+        </td>
+        <td class="meta">
+          <span class="source">Hacker News</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">24 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="build a self-correcting text-to-sql agent with semantic caching on amazon bedrock a single cloudformation template deploys a text-to-sql agent that corrects itself and caches by meaning, with connectors for redshift, rds and snowflake. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock</a>
+          <p class="summary">A single CloudFormation template deploys a Text-to-SQL agent that corrects itself and caches by meaning, with connectors for Redshift, RDS and Snowflake.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">23 Dec</td>
+      </tr>
+      <tr data-section="dev" data-haystack="introducing migrating-evaluators-to-agentcore skill: automated migration of custom evaluators to amazon bedrock agentcore a new agent skill moves custom evaluators to bedrock agentcore evaluations, generating handlers and cdk packaging and validating the results. aws machine learning">
+        <td class="topic">
+          <a class="title" href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</a>
+          <p class="summary">A new agent skill moves custom evaluators to Bedrock AgentCore Evaluations, generating handlers and CDK packaging and validating the results.</p>
+        </td>
+        <td class="meta">
+          <span class="source">AWS Machine Learning</span>
+          <span class="section-tag">Dev Tools</span>
+        </td>
+        <td class="date">22 Dec</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="empty" id="empty">No updates match that filter.</div>
+  </div>
+
+  <footer>
+    <span>46 updates</span>
+    <span>Covering updates since 19 Dec, 17:28 IST</span>
+    <span>Every title links to its original source</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var rows   = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var chips  = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search = document.getElementById('search');
+  var empty  = document.getElementById('empty');
+  var active = 'all';
+
+  function apply() {
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okSection = active === 'all' || row.dataset.section === active;
+      var okText = !q || row.dataset.haystack.indexOf(q) !== -1;
+      var show = okSection && okText;
+      row.hidden = !show;
+      if (show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      active = chip.dataset.filter;
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      apply();
+    });
+  });
+
+  search.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
